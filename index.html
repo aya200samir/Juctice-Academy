@@ -1,0 +1,2163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أثر التلخيص الآلي على سلامة استخلاص الوقائع | آية سمير — AI &amp; LAW</title>
+  <meta name="description" content="دراسة قانونية تقنية: أثر التلخيص الآلي على سلامة استخلاص الوقائع — دراسة في إلزامية الإحالة إلى المصدر وصحتها وحجيتها في ضوء أصول القانون وقضاء محكمة النقض المصرية. إعداد: آية سمير." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF8F2',
+            parchment: '#F3EEE3',
+            obsidian: '#050608',
+            gold: {
+              DEFAULT: '#C9A24D',
+              light: '#E3C67A',
+              dark: '#8F6B1F',
+              muted: 'rgba(201, 162, 77, 0.14)'
+            }
+          },
+          fontFamily: {
+            amiri: ['Amiri', 'serif'],
+            tajawal: ['Tajawal', 'Inter', 'sans-serif'],
+            cinzel: ['Cinzel', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-page: #FAF8F2;
+      --bg-alt: #F3EEE3;
+      --bg-surface: #FFFFFF;
+      --bg-card-soft: rgba(255, 255, 255, 0.88);
+      --text-main: #181A20;
+      --text-muted: #565C68;
+      --border-gold: rgba(201, 162, 77, 0.42);
+      --art-glow: rgba(201, 162, 77, 0.16);
+    }
+    html.dark {
+      --bg-page: #050608;
+      --bg-alt: #090B0F;
+      --bg-surface: #0E1117;
+      --bg-card-soft: rgba(14, 17, 23, 0.92);
+      --text-main: #F4F0E6;
+      --text-muted: #9FA6B5;
+      --border-gold: rgba(212, 175, 55, 0.34);
+      --art-glow: rgba(201, 162, 77, 0.10);
+    }
+    html, body {
+      overflow-anchor: none;
+    }
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Tajawal', 'Inter', sans-serif;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+    html[lang="en"] body {
+      font-family: 'Inter', 'Tajawal', sans-serif;
+    }
+    .font-editorial { font-family: 'Amiri', serif; }
+    .font-latin { font-family: 'Cinzel', serif; letter-spacing: 0.14em; }
+    .surface-alt {
+      background-color: var(--bg-alt);
+      transition: background-color 0.35s ease;
+    }
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-gold);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.35s ease;
+    }
+    .point-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-gold);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.35s ease;
+    }
+    .point-card:hover {
+      transform: translateY(-2px);
+      border-color: #C9A24D;
+      box-shadow: 0 12px 30px rgba(201, 162, 77, 0.16);
+    }
+    .gold-gradient-btn {
+      background: linear-gradient(135deg, #D9B664 0%, #B88D32 100%);
+      color: #14161B;
+      box-shadow: 0 6px 20px rgba(184, 141, 50, 0.25);
+    }
+    .gold-gradient-btn:hover {
+      background: linear-gradient(135deg, #E5C87D 0%, #C69A3D 100%);
+      transform: translateY(-1px);
+    }
+
+    /* Seamless Transparent Cutout Artwork — Natural Integration (Light & Dark Mode) */
+    .seamless-art-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+      isolation: isolate;
+    }
+    .seamless-art-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 4%;
+      border-radius: 9999px;
+      background: radial-gradient(ellipse 75% 70% at 50% 55%, rgba(184, 141, 50, 0.16) 0%, transparent 72%);
+      z-index: 0;
+      pointer-events: none;
+    }
+    html.dark .seamless-art-wrap::before {
+      background: radial-gradient(ellipse 75% 70% at 50% 55%, rgba(217, 182, 100, 0.14) 0%, transparent 72%);
+    }
+    .seamless-art {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+      max-height: 320px;
+      object-fit: contain;
+      filter: drop-shadow(0 14px 24px rgba(25, 19, 8, 0.22));
+      transition: filter 0.35s ease, transform 0.35s ease;
+    }
+    .seamless-art-tall {
+      max-height: 380px;
+    }
+    .seamless-art-wide {
+      max-height: 310px;
+    }
+    html.dark .seamless-art {
+      filter: drop-shadow(0 12px 28px rgba(217, 182, 100, 0.14)) brightness(1.02) contrast(1.04);
+    }
+
+    .nav-pill {
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .nav-pill.active {
+      background: linear-gradient(135deg, #D9B664 0%, #B88D32 100%);
+      color: #121418 !important;
+      font-weight: 700;
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(184, 141, 50, 0.25);
+    }
+
+    .page-view {
+      display: none;
+      animation: pageFadeIn 0.22s ease;
+    }
+    .page-view.active {
+      display: block;
+    }
+    @keyframes pageFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Mobile Typography Clarity Boost */
+    @media (max-width: 639px) {
+      html {
+        font-size: 18px;
+      }
+      body {
+        line-height: 1.85;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold/30">
+
+  <!-- Sticky Top Navigation -->
+  <!-- Subtle Top Reading Progress Line (always visible) -->
+  <div class="fixed top-0 inset-x-0 z-40 h-0.5 bg-gold/15 pointer-events-none">
+    <div id="pageProgressBar" class="h-full bg-gradient-to-r from-gold-dark via-gold to-gold-light transition-all duration-300" style="width: 12.5%"></div>
+  </div>
+
+  <!-- Compact Floating Controls (Index Icon + Light/Dark Toggle + Language Toggle) -->
+  <div id="floatingControls" class="fixed top-3 start-3 z-50 flex items-start gap-2">
+    <button id="headerToggleFab" type="button" onclick="openHeaderBar()" aria-label="Open Navigation Bar" aria-expanded="false" class="flex flex-col items-center gap-1 group">
+      <span class="w-11 h-11 rounded-full bg-[var(--bg-surface)]/95 backdrop-blur-md border border-gold/50 shadow-lg flex items-center justify-center p-2 group-hover:scale-105 group-active:scale-95 transition-all">
+        <img src="assets/images/justice-academy-icon.png" alt="Menu" class="w-full h-full object-contain dark:hidden" />
+        <img src="assets/images/justice-academy-icon-dark.png" alt="Menu" class="w-full h-full object-contain hidden dark:block" />
+      </span>
+      <span id="floatingIndexLabel" class="px-2 py-0.5 rounded-full bg-[var(--bg-surface)]/95 backdrop-blur-md border border-gold/35 shadow text-[10px] font-bold text-gold-dark dark:text-gold-light leading-none">الفهرس</span>
+    </button>
+    <button id="floatingThemeToggle" type="button" onclick="toggleTheme()" aria-label="Toggle Dark Mode" title="Toggle Dark Mode" class="w-11 h-11 rounded-full bg-[var(--bg-surface)]/95 backdrop-blur-md border border-gold/50 shadow-lg flex items-center justify-center hover:scale-105 active:scale-95 transition-all">
+      <i data-lucide="moon" class="w-4 h-4 text-gold-dark dark:hidden"></i>
+      <i data-lucide="sun" class="w-4 h-4 text-gold hidden dark:block"></i>
+    </button>
+    <button id="floatingLangToggle" type="button" onclick="toggleLanguage()" aria-label="Switch Language" title="Switch Language" class="h-11 px-3 rounded-full bg-[var(--bg-surface)]/95 backdrop-blur-md border border-gold/50 shadow-lg inline-flex items-center gap-1 text-xs font-bold text-gold-dark dark:text-gold-light hover:scale-105 active:scale-95 transition-all">
+      <i data-lucide="languages" class="w-3.5 h-3.5"></i>
+      <span id="floatingLangLabel">EN</span>
+    </button>
+  </div>
+
+  <header id="mainHeader" class="hidden fixed top-0 inset-x-0 z-50 backdrop-blur-md bg-[var(--bg-page)]/95 border-b border-gold/35 shadow-xl transition-all duration-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Brand + Justice Academy Logo -->
+        <button type="button" onclick="goToPage('profile')" class="flex items-center gap-3 shrink-0 text-start group">
+          <!-- Justice Academy Black & Gold Emblem -->
+          <div class="w-10 h-10 rounded-full bg-[#FAF7F0] dark:bg-[#12151C] border border-gold/40 flex items-center justify-center shadow-sm shrink-0 p-1.5">
+            <img src="assets/images/justice-academy-icon.png" alt="Justice Academy Logo" class="w-full h-full object-contain dark:hidden" />
+            <img src="assets/images/justice-academy-icon-dark.png" alt="Justice Academy Logo" class="w-full h-full object-contain hidden dark:block" />
+          </div>
+          <div class="leading-tight">
+            <div class="flex items-center gap-2">
+              <span class="font-latin font-bold text-sm sm:text-base tracking-wider text-gold-dark dark:text-gold-light">AYA SAMIR</span>
+              <span class="hidden sm:inline-block text-[10px] px-2 py-0.5 rounded-full bg-[#1B6CA8]/12 text-[#1B6CA8] dark:bg-[#1B6CA8]/25 dark:text-sky-300 font-bold" data-i18n="brandAcademy">أكاديمية العدالة</span>
+            </div>
+            <div class="font-latin text-[9px] text-[var(--text-muted)] tracking-[0.2em]">AI &amp; LAW RESEARCH</div>
+          </div>
+        </button>
+
+        <!-- Right Controls: Search, Language, Theme -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="searchTrigger" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gold/40 text-xs font-medium hover:bg-gold/10 transition" title="Search">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-gold-dark dark:text-gold"></i>
+            <span class="hidden sm:inline" data-i18n="btnSearch">بحث</span>
+          </button>
+
+          <button id="langToggle" type="button" onclick="toggleLanguage()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gold/45 bg-gold/10 hover:bg-gold/20 text-xs font-bold text-gold-dark dark:text-gold-light transition" title="Switch Language">
+            <i data-lucide="languages" class="w-3.5 h-3.5"></i>
+            <span id="langToggleLabel">EN</span>
+          </button>
+
+          <button id="themeToggle" type="button" onclick="toggleTheme()" class="p-2 rounded-full border border-gold/40 hover:bg-gold/10 transition" title="Toggle Dark Mode">
+            <i id="themeIconMoon" data-lucide="moon" class="w-4 h-4 text-gold-dark dark:hidden"></i>
+            <i id="themeIconSun" data-lucide="sun" class="w-4 h-4 text-gold hidden dark:block"></i>
+          </button>
+
+          <button id="closeHeaderBtn" type="button" onclick="closeHeaderBar()" class="p-2 rounded-full border border-gold/40 hover:bg-gold/10 transition" title="Close">
+            <i data-lucide="x" class="w-4 h-4 text-gold-dark dark:text-gold"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- 7-Page Compact Index Bar (All Visible Without Scrolling) -->
+      <nav aria-label="Pages" class="flex flex-wrap items-center justify-center sm:justify-start gap-1 pb-2 pt-1.5 border-t border-gold/15">
+        <button type="button" class="nav-pill px-3 py-1.5 rounded-full text-xs border border-gold/25 hover:border-gold" data-nav="profile" onclick="goToPage('profile')" data-i18n="navProfile">1. الباحثة والمرجع</button>
+        <button type="button" class="nav-pill px-3 py-1.5 rounded-full text-xs border border-gold/25 hover:border-gold" data-nav="home" onclick="goToPage('home')" data-i18n="navHome">2. مدخل الدراسة</button>
+        <button type="button" class="nav-pill px-3 py-1.5 rounded-full text-xs border border-gold/25 hover:border-gold" data-nav="judicial" onclick="goToPage('judicial')" data-i18n="navJudicial">2. القضائي</button>
+        <button type="button" class="nav-pill px-3 py-1.5 rounded-full text-xs border border-gold/25 hover:border-gold" data-nav="technical" onclick="goToPage('technical')" data-i18n="navTechnical">3. التقني</button>
+        <button type="button" class="nav-pill px-3 py-1.5 rounded-full text-xs border border-gold/25 hover:border-gold" data-nav="attribution" onclick="goToPage('attribution')" data-i18n="navAttribution">4. الإحالة والحجية</button>
+        <button type="button" class="nav-pill px-3 py-1.5 rounded-full text-xs border border-gold/25 hover:border-gold" data-nav="contestation" onclick="goToPage('contestation')" data-i18n="navContestation">5. المنازعة والضمانات</button>
+        <button type="button" class="nav-pill px-3 py-1.5 rounded-full text-xs border border-gold/25 hover:border-gold" data-nav="discussion" onclick="goToPage('discussion')" data-i18n="navDiscussion">6. نقاشات</button>
+        <button type="button" class="nav-pill px-3 py-1.5 rounded-full text-xs border border-gold/25 hover:border-gold" data-nav="conclusion" onclick="goToPage('conclusion')" data-i18n="navConclusion">7. الخاتمة والتواصل</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 min-h-[75vh]">
+
+    <!-- ========================================================= -->
+    <!-- PAGE 1: RESEARCHER BIO, POLICY & TOPIC INTRODUCTION       -->
+    <!-- ========================================================= -->
+    <!-- ================================
+         PAGE 1: PROFILE / REFERENCE LANDING PAGE
+    ================================= -->
+    <section id="page-profile" class="page-view active space-y-8">
+      <div class="rounded-3xl surface-alt border border-gold/30 p-6 sm:p-8 flex flex-col items-center text-center gap-4">
+        <h1 class="font-editorial text-3xl sm:text-4xl font-bold" data-i18n="profileOnlyName">آية سمير</h1>
+        <div class="inline-flex items-center justify-center px-4 py-2 rounded-2xl bg-gold/10 border border-gold/35">
+          <img src="assets/images/justice-academy-logo.png" alt="Justice Academy" class="h-8 w-auto object-contain dark:hidden" />
+          <img src="assets/images/justice-academy-logo-dark.png" alt="Justice Academy" class="h-8 w-auto object-contain hidden dark:block" />
+        </div>
+      </div>
+
+      <div class="surface-card rounded-3xl p-6 sm:p-8 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-gold/25 pb-4">
+            <div class="flex items-center gap-3.5">
+              <!-- Justice Academy Black & Gold Emblem -->
+              <div class="w-12 h-12 rounded-2xl bg-[#FAF8F2] dark:bg-[#12151C] border border-gold/40 flex items-center justify-center shrink-0 p-2">
+                <img src="assets/images/justice-academy-icon.png" alt="Justice Academy" class="w-full h-full object-contain dark:hidden" />
+                <img src="assets/images/justice-academy-icon-dark.png" alt="Justice Academy" class="w-full h-full object-contain hidden dark:block" />
+              </div>
+              <div>
+                <p class="font-latin text-[11px] text-gold-dark dark:text-gold font-bold" data-i18n="aboutResearcherKicker">ABOUT THE RESEARCHER — عن الباحثة</p>
+                <h2 class="font-editorial text-2xl sm:text-3xl font-bold" data-i18n="researcherName">آية سمير — Aya Samir</h2>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-gold/12 border border-gold/35 text-xs font-bold text-gold-dark dark:text-gold-light" data-i18n="researcherTitle">LL.M. | باحثة في القانون والذكاء الاصطناعي</span>
+          </div>
+
+          <p class="text-base sm:text-lg leading-relaxed text-[var(--text-main)]" data-i18n="cvBrief">
+            باحثة قانونية ومتخصصة في تقنيات القانون وحوكمة الذكاء الاصطناعي وحماية البيانات (LegalTech &amp; AI Governance)، حاصلة على ماجستير القانون العام والخاص من جامعة عين شمس، وليسانس الحقوق – الشعبة الإنجليزية بتقدير ممتاز مع مرتبة الشرف (الرابعة على الدفعة)، وأتمّت دبلوم الذكاء الاصطناعي التطبيقي من الكلية الفنية العسكرية المصرية.
+          </p>
+
+          <div class="pt-1">
+            <button type="button" id="khibraToggleBtn" onclick="toggleKhibra()" aria-expanded="false" class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-gradient-to-l from-gold to-gold-dark text-white text-xs sm:text-sm font-bold shadow-md hover:opacity-95 transition">
+              <i data-lucide="briefcase" class="w-4 h-4"></i>
+              <span id="khibraToggleLabel">خبرتي وإنجازاتي المفصّلة</span>
+              <i id="khibraChevron" data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-200"></i>
+            </button>
+
+            <div id="khibraPanel" class="hidden mt-4 p-4 sm:p-6 rounded-2xl surface-alt border border-gold/30 space-y-4">
+              <div id="khibraList" class="divide-y divide-gold/20"></div>
+            </div>
+          </div>
+
+          <!-- Links Row -->
+          <div class="pt-2 flex flex-wrap gap-2.5">
+            <a href="https://www.linkedin.com/in/aya-samir-lawtech" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-gold/45 hover:bg-gold/10 text-xs font-bold transition">
+              <i data-lucide="linkedin" class="w-4 h-4 text-[#0A66C2]"></i>
+              <span data-i18n="linkAyaLinkedIn">صفحة الباحثة على LinkedIn</span>
+            </a>
+
+            <a href="https://justice-academy.net/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-gold/45 hover:bg-gold/10 text-xs font-bold transition">
+              <i data-lucide="globe" class="w-4 h-4 text-[#1B6CA8]"></i>
+              <span data-i18n="linkJusticeWeb">موقع أكاديمية العدالة</span>
+            </a>
+            <a href="https://www.youtube.com/c/JusticeAcademy" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-gold/30 hover:bg-gold/10 text-xs font-medium transition">
+              <i data-lucide="youtube" class="w-3.5 h-3.5 text-[#FF0000]"></i>
+              <span data-i18n="linkJusticeYT">أكاديمية العدالة على YouTube</span>
+            </a>
+            <a href="https://www.linkedin.com/school/justice-academy/" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-gold/30 hover:bg-gold/10 text-xs font-medium transition">
+              <i data-lucide="linkedin" class="w-3.5 h-3.5 text-[#0A66C2]"></i>
+              <span data-i18n="linkJusticeLI">أكاديمية العدالة على LinkedIn</span>
+            </a>
+          </div>
+        </div>
+
+        
+      
+      <div class="flex justify-center pt-2">
+        <button type="button" onclick="goToPage('home')" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl bg-gradient-to-l from-gold to-gold-dark text-white text-sm sm:text-base font-bold shadow-lg hover:opacity-95 transition">
+          <span data-i18n="btnEnterStudy">الدخول إلى الدراسة البحثية</span>
+          <i data-lucide="arrow-left" class="w-4 h-4 rtl:rotate-0 ltr:rotate-180"></i>
+        </button>
+      </div>
+    </section>
+
+    <section id="page-home" class="page-view space-y-12">
+      <!-- Researcher Philosophy / Policy Card -->
+        <div class="rounded-3xl surface-alt border border-gold/40 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold/15 text-xs font-bold text-gold-dark dark:text-gold-light">
+              <i data-lucide="compass" class="w-3.5 h-3.5"></i>
+              <span data-i18n="policyKicker">سياسة الباحثة ومنهجها</span>
+            </div>
+            <blockquote class="font-editorial text-xl sm:text-2xl font-bold leading-relaxed text-[var(--text-main)]" data-i18n="policyQuote">
+              «إن أهل القانون ليس مطلوبًا منهم أن ينازعوا أهل التقنية في اختصاصهم، وإنما أن يتعلموا من التقنية القدر الذي يعينهم على حسن أداء اختصاصهم القانوني.»
+            </blockquote>
+            <p class="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed" data-i18n="policyExplain">
+              فكما استعان القانون بالطب عند اتصال الحقوق بسلامة الجسد، وبالهندسة عند اتصال المسؤولية بسلامة البناء، فإنه يستعين اليوم بعلوم الحاسب حين تتصل الحقوق بسلامة المعلومات التي تعالجها الآلة — دورًا استباقيًا وعلاجيًا وحمائيًا في آنٍ واحد.
+            </p>
+          </div>
+          <button type="button" onclick="toggleInlineDetail('inline-policy', 'literary-opening', this)" class="w-full py-2.5 px-4 rounded-xl border border-gold/50 hover:bg-gold/15 text-xs font-bold inline-flex items-center justify-center gap-2 transition">
+            <i data-lucide="file-text" class="w-4 h-4 text-gold-dark dark:text-gold"></i>
+            <span data-i18n="btnReadPolicyDetail">عرض التفصيل الكامل</span>
+          </button>
+          <div id="inline-policy" class="hidden mt-3 p-4 rounded-2xl surface-card space-y-2.5 text-xs sm:text-sm leading-relaxed"></div>
+        </div>
+
+      <!-- Hero Banner with Seamlessly Blended Illustrations -->
+      <div class="relative rounded-3xl surface-alt border border-gold/30 p-6 sm:p-10 lg:p-12 overflow-hidden">
+        <div class="space-y-5 relative z-10 max-w-4xl">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-gold/45 bg-gold/10 text-xs font-bold text-gold-dark dark:text-gold-light">
+                <i data-lucide="scale" class="w-3.5 h-3.5"></i>
+                <span data-i18n="heroBadge">دراسة في القانون وتقنيات الذكاء الاصطناعي</span>
+              </span>
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold/10 border border-gold/35 text-xs font-bold text-gold-dark dark:text-gold-light">
+                <img src="assets/images/justice-academy-logo.png" alt="Justice Academy" class="h-5 w-auto object-contain dark:hidden" />
+                <img src="assets/images/justice-academy-logo-dark.png" alt="Justice Academy" class="h-5 w-auto object-contain hidden dark:block" />
+              </span>
+            </div>
+
+            <h1 class="font-editorial text-3xl sm:text-5xl font-bold leading-tight">
+              <span data-i18n="heroTitle">أثر التلخيص الآلي على سلامة استخلاص الوقائع</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-[var(--text-muted)] leading-relaxed max-w-2xl" data-i18n="heroSub">
+              دراسة بحثية في إلزامية الإحالة إلى المصدر، وصحة الإسناد، والحجية القانونية لمخرجات الذكاء الاصطناعي، في ضوء أصول القانون وقضاء محكمة النقض المصرية.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button type="button" onclick="toggleInlineDetail('inline-opening', 'literary-opening', this)" class="gold-gradient-btn px-5 py-2.5 rounded-xl text-sm font-bold inline-flex items-center gap-2 transition">
+                <i data-lucide="book-open" class="w-4 h-4"></i>
+                <span data-i18n="btnOpeningDetails">التفصيل: الافتتاح والمنطلق</span>
+              </button>
+              <button type="button" onclick="goToPage('judicial')" class="px-5 py-2.5 rounded-xl text-sm font-bold border border-gold/50 hover:bg-gold/10 inline-flex items-center gap-2 transition">
+                <span data-i18n="btnStartStudy">ابدأ التصفح البحثي</span>
+                <i data-lucide="arrow-left" class="w-4 h-4 rtl:rotate-0 ltr:rotate-180"></i>
+              </button>
+            </div>
+            <div id="inline-opening" class="hidden mt-4 p-4 sm:p-5 rounded-2xl surface-card space-y-3 text-sm leading-relaxed"></div>
+          </div>
+
+
+      </div>
+
+      <!-- Researcher Bio & Institutional Links (From CV) -->
+      
+
+      <!-- Topic Introduction & Specificity (Chapters 1 & 2) -->
+      <div class="space-y-6">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p class="font-latin text-xs font-bold text-gold-dark dark:text-gold mb-1" data-i18n="introKicker">CHAPTERS I &amp; II — مدخل الموضوع وخصوصيته</p>
+            <h2 class="font-editorial text-2xl sm:text-3xl font-bold" data-i18n="introSectionTitle">لماذا هذه المسألة؟ ومستويات الواقع الثلاثة</h2>
+          </div>
+          <button type="button" onclick="toggleInlineDetail('inline-axis1', 'axis1-intro', this)" class="px-4 py-2 rounded-xl border border-gold/50 hover:bg-gold/10 text-xs font-bold inline-flex items-center gap-2 transition">
+            <i data-lucide="book-open-check" class="w-4 h-4 text-gold-dark dark:text-gold"></i>
+            <span data-i18n="btnIntroDetail">التفصيل: الإطار العام</span>
+          </button>
+        </div>
+        <div id="inline-axis1" class="hidden p-5 rounded-2xl surface-card space-y-3 text-sm leading-relaxed"></div>
+
+        <div id="axis1PointsGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+        <div class="pt-4">
+          <h3 class="font-editorial text-xl sm:text-2xl font-bold mb-4" data-i18n="realityTitle">ثلاث مستويات للواقع في العمل القانوني</h3>
+          <div id="realityStagesGrid" class="grid md:grid-cols-3 gap-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 2: JUDICIAL FOUNDATIONS & MATERIALITY                -->
+    <!-- ========================================================= -->
+    <section id="page-judicial" class="page-view space-y-10">
+      <div class="rounded-3xl surface-alt border border-gold/30 p-6 sm:p-8 space-y-3">
+          <div class="inline-flex items-center gap-2 mb-1">
+            <img src="assets/images/justice-academy-logo.png" alt="Justice Academy" class="h-7 w-auto object-contain dark:hidden" />
+            <img src="assets/images/justice-academy-logo-dark.png" alt="Justice Academy" class="h-7 w-auto object-contain hidden dark:block" />
+          </div>
+          <p class="font-latin text-xs font-bold text-gold-dark dark:text-gold" data-i18n="axis1Kicker">AXIS I — المحور الأول</p>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold" data-i18n="page2Title">التأصيل القضائي: حين عرف القانون الخطأ قبل الآلة</h2>
+          <p class="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed" data-i18n="page2Sub">
+            قراءة في قضاء محكمة النقض المصرية لبيان أن الخطأ في الإسناد والخلط بين المستندات إشكاليات قانونية أصيلة، وضوابط التمييز بين الإغفال المباح والعيب المؤثر.
+          </p>
+          <button type="button" onclick="toggleInlineDetail('inline-axis2', 'axis2-intro', this)" class="px-4 py-2 rounded-xl border border-gold/50 hover:bg-gold/10 text-xs font-bold inline-flex items-center gap-2 transition">
+            <i data-lucide="file-text" class="w-4 h-4 text-gold-dark dark:text-gold"></i>
+            <span data-i18n="btnDetailLabel">عرض التفصيل</span>
+          </button>
+          <div id="inline-axis2" class="hidden mt-3 p-4 sm:p-5 rounded-2xl surface-card space-y-2.5 text-sm leading-relaxed"></div>
+      </div>
+
+      <div id="cassationCasesGrid" class="grid md:grid-cols-2 gap-5"></div>
+
+      <!-- Interactive Judicial Quiz (Case 1995/64) -->
+      <div class="surface-card rounded-3xl p-6 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-3 py-1 rounded-full bg-gold/15 text-xs font-bold text-gold-dark dark:text-gold-light" data-i18n="quizBadge">تطبيق تفاعلي — فكّر كقاضٍ (الطعن 1995 لسنة 64 ق)</span>
+        </div>
+        <h3 class="font-editorial text-xl sm:text-2xl font-bold" data-i18n="quizQuestion">
+          إذا قُضي برد وبطلان عقد البيع (المستند الأول)، فهل يمتد البطلان تلقائيًا إلى مسودة العقد (المستند الثاني)؟
+        </h3>
+        <div class="grid md:grid-cols-3 gap-3" id="quizOptions">
+          <button type="button" onclick="answerQuiz('A')" data-quiz="A" class="quiz-btn text-start p-4 rounded-2xl border border-gold/35 hover:border-gold transition text-sm" data-i18n="quizOptA">أ) نعم، لأن بطلان المحرر يبطل التصرف ذاته تلقائيًا.</button>
+          <button type="button" onclick="answerQuiz('B')" data-quiz="B" class="quiz-btn text-start p-4 rounded-2xl border border-gold/35 hover:border-gold transition text-sm" data-i18n="quizOptB">ب) لا، يجب فحص المستند الآخر مستقلًا؛ فبطلان المحرر لا يستلزم بطلان التصرف.</button>
+          <button type="button" onclick="answerQuiz('C')" data-quiz="C" class="quiz-btn text-start p-4 rounded-2xl border border-gold/35 hover:border-gold transition text-sm" data-i18n="quizOptC">ج) يكفي وجود المسودة لإثبات صحة التصرف دون تحقيقها.</button>
+        </div>
+        <div id="quizFeedback" class="hidden p-4 rounded-2xl border border-gold/40 surface-alt text-sm leading-relaxed"></div>
+      </div>
+
+      <div class="space-y-4">
+        <h3 class="font-editorial text-2xl font-bold" data-i18n="materialityTitle">ضوابط الجوهرية وحدود سلطة القاضي</h3>
+        <div id="materialityGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 3: TECHNICAL UNDERSTANDING & ERROR LAB               -->
+    <!-- ========================================================= -->
+    <section id="page-technical" class="page-view space-y-10">
+      <div class="rounded-3xl surface-alt border border-gold/30 p-6 sm:p-8 space-y-3">
+          <div class="inline-flex items-center gap-2 mb-1">
+            <img src="assets/images/justice-academy-logo.png" alt="Justice Academy" class="h-7 w-auto object-contain dark:hidden" />
+            <img src="assets/images/justice-academy-logo-dark.png" alt="Justice Academy" class="h-7 w-auto object-contain hidden dark:block" />
+          </div>
+          <p class="font-latin text-xs font-bold text-gold-dark dark:text-gold" data-i18n="axis2Kicker">AXIS II — المحور الثاني</p>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold" data-i18n="page3Title">الفهم التقني ومختبر أخطاء التلخيص الآلي</h2>
+          <p class="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed" data-i18n="page3Sub">
+            التمييز بين التلخيص الاستخراجي والتجريدي، ومختبر الصور الست للخطأ القانوني، ومفارقة الدقة 99%، ومقاييس التقييم العلمية.
+          </p>
+      </div>
+
+      <div id="summarizationTypesGrid" class="grid md:grid-cols-2 gap-5"></div>
+
+      <div class="space-y-4">
+        <h3 class="font-editorial text-2xl font-bold" data-i18n="workedExTitle">مثال تطبيقي مقارن على ذات الجملة</h3>
+        <div id="summarizationExamplesGrid" class="grid md:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- 6-Type Error Lab -->
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-editorial text-2xl font-bold" data-i18n="errorLabTitle">مختبر الأخطاء القانونية الستة في التلخيص</h3>
+          <span class="text-xs text-[var(--text-muted)]" data-i18n="clickToRead">اضغط على أي بطاقة لعرض التفصيل</span>
+        </div>
+        <div id="errorLabGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- 99% Paradox Callout -->
+      <div class="surface-card rounded-3xl p-6 sm:p-8 border-2 border-gold/50 space-y-3">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold/15 text-xs font-bold text-gold-dark dark:text-gold-light">
+          <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+          <span data-i18n="paradoxBadge">مفارقة الدقة 99%</span>
+        </div>
+        <h3 class="font-editorial text-2xl font-bold" data-i18n="paradoxTitle">10 أخطاء من 1000 معلومة = 99% دقة إجمالية، ولكنها 25% خطأ جوهري!</h3>
+        <p class="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed" data-i18n="paradoxDesc">
+          إذا تضمنت الأوراق 1000 معلومة بينها 20 معلومة جوهرية فقط، ووقعت 5 أخطاء داخل تلك المعلومات الجوهرية، تبدو النسبة العامة 99% مبهرة رقميًا، لكنها تعني عمليًا إصابة 25% من ركائز الدعوى بالتحريف.
+        </p>
+      </div>
+
+      <div id="evaluationCardsGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 4: ATTRIBUTION, EVIDENTIARY VALUE & PRIVACY          -->
+    <!-- ========================================================= -->
+    <section id="page-attribution" class="page-view space-y-10">
+      <div class="rounded-3xl surface-alt border border-gold/30 p-6 sm:p-8 space-y-3">
+          <div class="inline-flex items-center gap-2 mb-1">
+            <img src="assets/images/justice-academy-logo.png" alt="Justice Academy" class="h-7 w-auto object-contain dark:hidden" />
+            <img src="assets/images/justice-academy-logo-dark.png" alt="Justice Academy" class="h-7 w-auto object-contain hidden dark:block" />
+          </div>
+          <p class="font-latin text-xs font-bold text-gold-dark dark:text-gold" data-i18n="axes34Kicker">AXES III &amp; IV — المحوران الثالث والرابع</p>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold" data-i18n="page4Title">الإحالة إلى المصدر، الحجية الإثباتية، والخصوصية</h2>
+          <p class="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed" data-i18n="page4Sub">
+            الفرق بين الحجية التقنية للمحرر الإلكتروني وحجية المضمون، وضوابط حماية البيانات الشخصية قبل إدخال أوراق الدعوى.
+          </p>
+          <div class="flex flex-wrap gap-2.5 pt-1">
+            <button type="button" onclick="toggleInlineDetail('inline-axis4', 'axis4-intro', this)" class="px-4 py-2 rounded-xl border border-gold/50 hover:bg-gold/10 text-xs font-bold inline-flex items-center gap-2 transition">
+              <i data-lucide="file-text" class="w-4 h-4 text-gold-dark dark:text-gold"></i>
+              <span data-i18n="btnAttrDetail">التفصيل: الإحالة للمصدر</span>
+            </button>
+            <button type="button" onclick="toggleInlineDetail('inline-axis4', 'axis4-sim', this)" class="px-4 py-2 rounded-xl border border-gold/50 hover:bg-gold/10 text-xs font-bold inline-flex items-center gap-2 transition">
+              <i data-lucide="play-circle" class="w-4 h-4 text-gold-dark dark:text-gold"></i>
+              <span data-i18n="btnAttrSim">محاكاة فحص الإحالة</span>
+            </button>
+            <button type="button" onclick="toggleInlineDetail('inline-axis4', 'axis5-intro', this)" class="px-4 py-2 rounded-xl border border-gold/50 hover:bg-gold/10 text-xs font-bold inline-flex items-center gap-2 transition">
+              <i data-lucide="shield-check" class="w-4 h-4 text-gold-dark dark:text-gold"></i>
+              <span data-i18n="btnEvidDetail">التفصيل: الحجية والخصوصية</span>
+            </button>
+          </div>
+          <div id="inline-axis4" class="hidden mt-3 p-4 sm:p-5 rounded-2xl surface-card space-y-2.5 text-sm leading-relaxed"></div>
+      </div>
+
+      <div class="space-y-4">
+        <h3 class="font-editorial text-2xl font-bold" data-i18n="attrTitle">أركان الإحالة إلى المصدر</h3>
+        <div id="attributionGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </div>
+
+      <div class="space-y-4">
+        <h3 class="font-editorial text-2xl font-bold" data-i18n="evidTitle">المسائل الست المستقلة في الحجية القانونية</h3>
+        <div id="evidentiaryGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <div class="space-y-4">
+        <h3 class="font-editorial text-2xl font-bold" data-i18n="privTitle">ضوابط الخصوصية وحماية البيانات (قانون 151 لسنة 2020)</h3>
+        <div id="privacyGrid" class="grid sm:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 5: CONTESTATION & LEGAL BY DESIGN                    -->
+    <!-- ========================================================= -->
+    <section id="page-contestation" class="page-view space-y-10">
+      <div class="rounded-3xl surface-alt border border-gold/30 p-6 sm:p-8 space-y-3">
+          <div class="inline-flex items-center gap-2 mb-1">
+            <img src="assets/images/justice-academy-logo.png" alt="Justice Academy" class="h-7 w-auto object-contain dark:hidden" />
+            <img src="assets/images/justice-academy-logo-dark.png" alt="Justice Academy" class="h-7 w-auto object-contain hidden dark:block" />
+          </div>
+          <p class="font-latin text-xs font-bold text-gold-dark dark:text-gold" data-i18n="axes56Kicker">AXES V &amp; VI — المحوران الخامس والسادس</p>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold" data-i18n="page5Title">المنازعة القانونية والضمانات الوقائية (Legal by Design)</h2>
+          <p class="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed" data-i18n="page5Sub">
+            منهجية إثبات الخطأ وتكييفه وحدود سؤال الخبير التقني، ثم تحويل الأصول القانونية إلى ضمانات هندسية وتعاقدية قابلة للاختبار.
+          </p>
+      </div>
+
+      <div class="space-y-4">
+        <h3 class="font-editorial text-2xl font-bold" data-i18n="contStepsTitle">خطوات المنازعة الثلاث</h3>
+        <div id="contestationStepsGrid" class="grid md:grid-cols-3 gap-4"></div>
+      </div>
+
+      <div class="space-y-4">
+        <h3 class="font-editorial text-2xl font-bold" data-i18n="contGroundsTitle">أوجه المنازعة وحدود سؤال الخبير</h3>
+        <div id="contestationGroundsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <div class="space-y-4">
+        <h3 class="font-editorial text-2xl font-bold" data-i18n="govTitle">الأساس المدني للحوكمة وإطار NIST AI RMF 1.0</h3>
+        <div id="governanceGrid" class="grid sm:grid-cols-2 gap-4"></div>
+      </div>
+
+      <div class="space-y-4">
+        <h3 class="font-editorial text-2xl font-bold" data-i18n="designTitle">الضمانات الوقائية الثماني (Legal by Design)</h3>
+        <div id="designGuaranteesGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 6: EXTENDED DISCUSSION & APPLIED QUESTIONS           -->
+    <!-- ========================================================= -->
+    <section id="page-discussion" class="page-view space-y-10">
+      <div class="rounded-3xl surface-alt border border-gold/30 p-6 sm:p-8 space-y-3">
+        <div class="inline-flex items-center gap-2 mb-1">
+            <img src="assets/images/justice-academy-logo.png" alt="Justice Academy" class="h-7 w-auto object-contain dark:hidden" />
+            <img src="assets/images/justice-academy-logo-dark.png" alt="Justice Academy" class="h-7 w-auto object-contain hidden dark:block" />
+          </div>
+          <p class="font-latin text-xs font-bold text-gold-dark dark:text-gold" data-i18n="discussionKicker">EXTENDED DISCUSSION — النقاشات التطبيقية</p>
+        <h2 class="font-editorial text-3xl sm:text-4xl font-bold" data-i18n="page6Title">مسائل تطبيقية ومقارنة</h2>
+        <p class="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed max-w-3xl" data-i18n="page6Sub">
+          بحث المادة 310 إجراءات جنائية، ومفارقة العائد على الاستثمار في المراجعة، وكشف الحذف الجوهري عبر التعلم الخاضع للإشراف، والسؤال المفتوح عند فقد الدليل الأصلي.
+        </p>
+      </div>
+
+      <div id="discussionGrid" class="grid md:grid-cols-2 gap-5"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 7: CONCLUSION, REFERENCES & CONTACT                  -->
+    <!-- ========================================================= -->
+    <section id="page-conclusion" class="page-view space-y-10">
+      <div class="rounded-3xl surface-alt border border-gold/30 p-6 sm:p-8 space-y-3">
+        <div class="inline-flex items-center gap-2 mb-1">
+            <img src="assets/images/justice-academy-logo.png" alt="Justice Academy" class="h-7 w-auto object-contain dark:hidden" />
+            <img src="assets/images/justice-academy-logo-dark.png" alt="Justice Academy" class="h-7 w-auto object-contain hidden dark:block" />
+          </div>
+          <p class="font-latin text-xs font-bold text-gold-dark dark:text-gold" data-i18n="conclusionKicker">CONCLUSION &amp; REFERENCES — الخاتمة والمراجع</p>
+        <h2 class="font-editorial text-3xl sm:text-4xl font-bold" data-i18n="page7Title">خلاصة الدراسة والمراجع العلمية والتشريعية</h2>
+        <p class="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed" data-i18n="page7Sub">
+          الخلاصات النهائية للدراسة، وقائمة المراجع القضائية والتشريعية والتقنية الموثقة، وبيانات التواصل المباشر مع الباحثة.
+        </p>
+      </div>
+
+      <div id="conclusionGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+      <!-- References with Filter -->
+      <div class="surface-card rounded-3xl p-6 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h3 class="font-editorial text-2xl font-bold" data-i18n="refsTitle">المراجع والمصادر الموثقة</h3>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="filterRefs('all')" class="ref-filter-btn px-3 py-1 rounded-full text-xs font-bold border border-gold bg-gold/20" data-cat="all" data-i18n="refAll">الكل</button>
+            <button type="button" onclick="filterRefs('judicial')" class="ref-filter-btn px-3 py-1 rounded-full text-xs font-bold border border-gold/40" data-cat="judicial" data-i18n="refJudicial">قضائية</button>
+            <button type="button" onclick="filterRefs('legislation')" class="ref-filter-btn px-3 py-1 rounded-full text-xs font-bold border border-gold/40" data-cat="legislation" data-i18n="refLegislation">تشريعية</button>
+            <button type="button" onclick="filterRefs('tech')" class="ref-filter-btn px-3 py-1 rounded-full text-xs font-bold border border-gold/40" data-cat="tech" data-i18n="refTech">تقنية وأكاديمية</button>
+          </div>
+        </div>
+        <div id="referencesList" class="grid md:grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- Dedicated Contact Section -->
+      <div class="rounded-3xl surface-alt border border-gold/45 p-6 sm:p-8 grid md:grid-cols-12 gap-6 items-center">
+        <div class="md:col-span-7 space-y-3">
+          <p class="font-latin text-xs font-bold text-gold-dark dark:text-gold" data-i18n="contactKicker">GET IN TOUCH — التواصل</p>
+          <h3 class="font-editorial text-2xl sm:text-3xl font-bold" data-i18n="contactTitle">للتواصل الأكاديمي والمهني مع الباحثة آية سمير</h3>
+          <p class="text-sm text-[var(--text-muted)] leading-relaxed" data-i18n="contactDesc">
+            يسعدني استقبال الملاحظات البحثية، والاستفسارات القانونية والتقنية، ودعوات التعاون العلمي في مجالات تقنيات القانون وحوكمة الذكاء الاصطناعي.
+          </p>
+        </div>
+        <div class="md:col-span-5 flex flex-col gap-3">
+          <a href="mailto:aya200samir@gmail.com" class="flex items-center gap-3 p-3.5 rounded-2xl surface-card hover:border-gold transition">
+            <i data-lucide="mail" class="w-5 h-5 text-gold-dark dark:text-gold shrink-0"></i>
+            <div class="text-xs sm:text-sm">
+              <div class="text-[var(--text-muted)]" data-i18n="emailLabel">البريد الإلكتروني</div>
+              <div class="font-bold">aya200samir@gmail.com</div>
+            </div>
+          </a>
+          <a href="https://www.linkedin.com/in/aya-samir-lawtech" target="_blank" rel="noopener" class="flex items-center gap-3 p-3.5 rounded-2xl surface-card hover:border-gold transition">
+            <i data-lucide="linkedin" class="w-5 h-5 text-[#0A66C2] shrink-0"></i>
+            <div class="text-xs sm:text-sm">
+              <div class="text-[var(--text-muted)]">LinkedIn</div>
+              <div class="font-bold">linkedin.com/in/aya-samir-lawtech</div>
+            </div>
+          </a>
+          <div class="p-3.5 rounded-2xl surface-card space-y-2">
+            <div class="text-xs font-bold text-[#1B6CA8] dark:text-sky-300" data-i18n="justiceLinksTitle">روابط أكاديمية العدالة (Justice Academy)</div>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <a href="https://justice-academy.net/" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-gold/35 hover:bg-gold/10 font-medium transition">
+                <i data-lucide="globe" class="w-3.5 h-3.5 text-[#1B6CA8]"></i>
+                <span data-i18n="justiceWebShort">الموقع الرسمي</span>
+              </a>
+              <a href="https://www.youtube.com/c/JusticeAcademy" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-gold/35 hover:bg-gold/10 font-medium transition">
+                <i data-lucide="youtube" class="w-3.5 h-3.5 text-[#FF0000]"></i>
+                <span>YouTube</span>
+              </a>
+              <a href="https://www.linkedin.com/school/justice-academy/" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-gold/35 hover:bg-gold/10 font-medium transition">
+                <i data-lucide="linkedin" class="w-3.5 h-3.5 text-[#0A66C2]"></i>
+                <span>LinkedIn</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Page Switcher Controls -->
+    <div class="mt-10 pt-6 border-t border-gold/30 flex items-center justify-between gap-4">
+      <button id="prevPageBtn" type="button" onclick="stepPage(-1)" class="px-5 py-2.5 rounded-xl border border-gold/45 hover:bg-gold/10 text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition disabled:opacity-40 disabled:pointer-events-none">
+        <i data-lucide="arrow-right" class="w-4 h-4 rtl:rotate-0 ltr:rotate-180"></i>
+        <span id="prevPageLabel" data-i18n="btnPrev">الصفحة السابقة</span>
+      </button>
+
+      <div class="text-center"><div id="pageIndicatorText" class="text-xs sm:text-sm font-bold text-gold-dark dark:text-gold">صفحة 1 من 7</div><div class="text-[10px] text-[var(--text-muted)]" data-i18n="swipeHint">اسحبي يمينًا أو يسارًا للتنقل</div></div>
+
+      <button id="nextPageBtn" type="button" onclick="stepPage(1)" class="gold-gradient-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition disabled:opacity-40 disabled:pointer-events-none">
+        <span id="nextPageLabel" data-i18n="btnNext">الصفحة التالية</span>
+        <i data-lucide="arrow-left" class="w-4 h-4 rtl:rotate-0 ltr:rotate-180"></i>
+      </button>
+    </div>
+  </main>
+
+  <!-- Global Compact Footer -->
+  <footer class="border-t border-gold/30 surface-alt py-6 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-4 text-xs text-[var(--text-muted)]">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-[var(--text-main)]" data-i18n="footerAuthor">آية سمير — الباحثة في القانون والذكاء الاصطناعي</span>
+        <span>·</span>
+        <span data-i18n="footerAcademy">أكاديمية العدالة</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="mailto:aya200samir@gmail.com" class="hover:text-gold-dark dark:hover:text-gold transition">aya200samir@gmail.com</a>
+        <a href="https://www.linkedin.com/in/aya-samir-lawtech" target="_blank" rel="noopener" class="hover:text-gold-dark dark:hover:text-gold transition">LinkedIn</a>
+        <button type="button" onclick="goToPage('conclusion')" class="hover:text-gold-dark dark:hover:text-gold transition font-bold" data-i18n="footerContact">التواصل والمراجع</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Detail Modal ("التفصيل") -->
+  <div id="detailModal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="surface-card rounded-3xl max-w-2xl w-full max-h-[86vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="flex items-start justify-between gap-4 p-5 sm:p-6 border-b border-gold/25">
+        <div>
+          <p id="modalKicker" class="font-latin text-[11px] font-bold text-gold-dark dark:text-gold mb-1"></p>
+          <h3 id="modalTitle" class="font-editorial text-xl sm:text-2xl font-bold"></h3>
+          <p id="modalRef" class="text-xs text-[var(--text-muted)] mt-1"></p>
+        </div>
+        <button type="button" onclick="closeDetailModal()" class="p-2 rounded-full border border-gold/35 hover:bg-gold/10 transition shrink-0">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="modalBody" class="p-5 sm:p-6 overflow-y-auto space-y-4 text-sm sm:text-base leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- Search Modal -->
+  <div id="searchModal" class="fixed inset-0 z-[70] hidden items-start justify-center bg-black/75 backdrop-blur-sm p-4 pt-16">
+    <div class="surface-card rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl">
+      <div class="p-4 border-b border-gold/25 flex items-center gap-3">
+        <i data-lucide="search" class="w-5 h-5 text-gold-dark dark:text-gold"></i>
+        <input id="searchInput" type="text" class="w-full bg-transparent outline-none text-sm sm:text-base" placeholder="ابحث في المحاور والأحكام والتفصيل..." />
+        <button type="button" onclick="closeSearchModal()" class="p-1.5 rounded-full hover:bg-gold/10">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="searchResults" class="max-h-80 overflow-y-auto p-3 space-y-2 text-sm"></div>
+    </div>
+  </div>
+
+  <script>
+    const PAGES = ['profile', 'home', 'judicial', 'technical', 'attribution', 'contestation', 'discussion', 'conclusion'];
+    let currentPage = 'profile';
+    let currentLang = 'ar';
+    let currentRefFilter = 'all';
+    let currentModalId = null;
+    let lastQuizOption = null;
+
+    const I18N = {
+      ar: {
+        brandAcademy: "أكاديمية العدالة",
+        btnSearch: "بحث",
+        navProfile: "1. الباحثة والمرجع",
+        navHome: "2. مدخل الدراسة",
+        navJudicial: "3. القضائي",
+        navTechnical: "4. التقني",
+        navAttribution: "5. الإحالة والحجية",
+        navContestation: "6. المنازعة والضمانات",
+        navDiscussion: "7. نقاشات",
+        navConclusion: "8. الخاتمة والتواصل",
+        profileOnlyName: "آية سمير",
+        profilePageKicker: "REFERENCE PROFILE — الصفحة المرجعية الافتتاحية",
+        profilePageTitle: "الملف التعريفي والخبرات — آية سمير",
+        profilePageSub: "الصفحة الأساسية والمرجعية للتعريف بالباحثة ومسيرتها القانونية والتقنية، ومنها يمكنكم الانتقال مباشرةً إلى دراسة «أثر التلخيص الآلي على سلامة استخلاص الوقائع».",
+        btnEnterStudy: "الدخول إلى الدراسة البحثية",
+        heroBadge: "دراسة في القانون وتقنيات الذكاء الاصطناعي",
+        academyBadge: "أكاديمية العدالة — JUSTICE ACADEMY",
+        heroTitle: "أثر التلخيص الآلي على سلامة استخلاص الوقائع",
+        heroSub: "دراسة بحثية في إلزامية الإحالة إلى المصدر، وصحة الإسناد، والحجية القانونية لمخرجات الذكاء الاصطناعي، في ضوء أصول القانون وقضاء محكمة النقض المصرية.",
+        btnOpeningDetails: "التفصيل: الافتتاح والمنطلق",
+        btnStartStudy: "ابدأ التصفح البحثي",
+        aboutResearcherKicker: "ABOUT THE RESEARCHER — عن الباحثة",
+        researcherName: "آية سمير — Aya Samir",
+        researcherTitle: "LL.M. | باحثة في القانون والذكاء الاصطناعي",
+        cvBrief: "باحثة قانونية ومتخصصة في تقنيات القانون وحوكمة الذكاء الاصطناعي وحماية البيانات (LegalTech & AI Governance)، حاصلة على ماجستير القانون العام والخاص من جامعة عين شمس، وليسانس الحقوق – الشعبة الإنجليزية بتقدير ممتاز مع مرتبة الشرف (الرابعة على الدفعة)، وأتمّت دبلوم الذكاء الاصطناعي التطبيقي من الكلية الفنية العسكرية المصرية.",
+        cvExpTitle: "الخبرة القانونية العملية",
+        cvExpDesc: "عملت بمنصب Junior Associate في كلٍ من Zohdy Law Firm وNasser Hashem & Partners، كما تدربت قانونيًا في Shehata & Partners وBaker McKenzie القاهرة في التحليل التنظيمي والعقود والمذكرات القانونية.",
+        cvTechTitle: "المشروعات التقنية التطبيقية",
+        cvTechDesc: "قائدة فريق مشروع Complaint & Service Quality Center (مركز الشكاوى وجودة الخدمات)، بالإضافة إلى مشروع التخرج EGTeraVolt للذكاء الاصطناعي، الذي يتنبأ باستهلاك الكهرباء اعتمادًا على بيانات الطقس والاستهلاك التاريخي لتفادي المفاجآت (كالارتفاع أو الانخفاض المفاجئ في الاستهلاك) التي تؤثر على ميزانية شركة الكهرباء، مع تقديم توصيات ذكية.",
+        linkAyaLinkedIn: "صفحة الباحثة على LinkedIn",
+        linkJusticeWeb: "موقع أكاديمية العدالة",
+        linkJusticeYT: "أكاديمية العدالة على YouTube",
+        linkJusticeLI: "أكاديمية العدالة على LinkedIn",
+        justiceLinksTitle: "روابط أكاديمية العدالة (Justice Academy)",
+        justiceWebShort: "الموقع الرسمي",
+        policyKicker: "سياسة الباحثة ومنهجها",
+        policyQuote: "«إن أهل القانون ليس مطلوبًا منهم أن ينازعوا أهل التقنية في اختصاصهم، وإنما أن يتعلموا من التقنية القدر الذي يعينهم على حسن أداء اختصاصهم القانوني.»",
+        policyExplain: "فكما استعان القانون بالطب عند اتصال الحقوق بسلامة الجسد، وبالهندسة عند اتصال المسؤولية بسلامة البناء، فإنه يستعين اليوم بعلوم الحاسب حين تتصل الحقوق بسلامة المعلومات التي تعالجها الآلة — دورًا استباقيًا وعلاجيًا وحمائيًا في آنٍ واحد.",
+        btnReadPolicyDetail: "عرض التفصيل الكامل",
+        introSectionTitle: "لماذا هذه المسألة؟ ومستويات الواقع الثلاثة",
+        btnIntroDetail: "التفصيل: الإطار العام",
+        realityTitle: "ثلاث مستويات للواقع في العمل القانوني",
+        page2Title: "التأصيل القضائي: حين عرف القانون الخطأ قبل الآلة",
+        page2Sub: "قراءة في قضاء محكمة النقض المصرية لبيان أن الخطأ في الإسناد والخلط بين المستندات إشكاليات قانونية أصيلة، وضوابط التمييز بين الإغفال المباح والعيب المؤثر.",
+        btnDetailLabel: "عرض التفصيل",
+        quizBadge: "تطبيق تفاعلي — فكّر كقاضٍ (الطعن 1995 لسنة 64 ق)",
+        quizQuestion: "إذا قُضي برد وبطلان عقد البيع (المستند الأول)، فهل يمتد البطلان تلقائيًا إلى مسودة العقد (المستند الثاني)؟",
+        quizOptA: "أ) نعم، لأن بطلان المحرر يبطل التصرف ذاته تلقائيًا.",
+        quizOptB: "ب) لا، يجب فحص المستند الآخر مستقلًا؛ فبطلان المحرر لا يستلزم بطلان التصرف.",
+        quizOptC: "ج) يكفي وجود المسودة لإثبات صحة التصرف دون تحقيقها.",
+        materialityTitle: "ضوابط الجوهرية وحدود سلطة القاضي",
+        page3Title: "الفهم التقني ومختبر أخطاء التلخيص الآلي",
+        page3Sub: "التمييز بين التلخيص الاستخراجي والتجريدي، ومختبر الصور الست للخطأ القانوني، ومفارقة الدقة 99%، ومقاييس التقييم العلمية.",
+        workedExTitle: "مثال تطبيقي مقارن على ذات الجملة",
+        errorLabTitle: "مختبر الأخطاء القانونية الستة في التلخيص",
+        clickToRead: "اضغط على أي بطاقة لعرض التفصيل",
+        paradoxBadge: "مفارقة الدقة 99%",
+        paradoxTitle: "10 أخطاء من 1000 معلومة = 99% دقة إجمالية، ولكنها 25% خطأ جوهري!",
+        paradoxDesc: "إذا تضمنت الأوراق 1000 معلومة بينها 20 معلومة جوهرية فقط، ووقعت 5 أخطاء داخل تلك المعلومات الجوهرية، تبدو النسبة العامة 99% مبهرة رقميًا، لكنها تعني عمليًا إصابة 25% من ركائز الدعوى بالتحريف.",
+        page4Title: "الإحالة إلى المصدر، الحجية الإثباتية، والخصوصية",
+        page4Sub: "الفرق بين الحجية التقنية للمحرر الإلكتروني وحجية المضمون، وضوابط حماية البيانات الشخصية قبل إدخال أوراق الدعوى.",
+        btnAttrDetail: "التفصيل: الإحالة للمصدر",
+        btnAttrSim: "محاكاة فحص الإحالة",
+        btnEvidDetail: "التفصيل: الحجية والخصوصية",
+        attrTitle: "أركان الإحالة إلى المصدر",
+        evidTitle: "المسائل الست المستقلة في الحجية القانونية",
+        privTitle: "ضوابط الخصوصية وحماية البيانات (قانون 151 لسنة 2020)",
+        page5Title: "المنازعة القانونية والضمانات الوقائية (Legal by Design)",
+        page5Sub: "منهجية إثبات الخطأ وتكييفه وحدود سؤال الخبير التقني، ثم تحويل الأصول القانونية إلى ضمانات هندسية وتعاقدية قابلة للاختبار.",
+        contStepsTitle: "خطوات المنازعة الثلاث",
+        contGroundsTitle: "أوجه المنازعة وحدود سؤال الخبير",
+        govTitle: "الأساس المدني للحوكمة وإطار NIST AI RMF 1.0",
+        designTitle: "الضمانات الوقائية الثماني (Legal by Design)",
+        page6Title: "مسائل تطبيقية ومقارنة",
+        page6Sub: "بحث المادة 310 إجراءات جنائية، ومفارقة العائد على الاستثمار في المراجعة، وكشف الحذف الجوهري عبر التعلم الخاضع للإشراف، والسؤال المفتوح عند فقد الدليل الأصلي.",
+        page7Title: "خلاصة الدراسة والمراجع العلمية والتشريعية",
+        page7Sub: "الخلاصات النهائية للدراسة، وقائمة المراجع القضائية والتشريعية والتقنية الموثقة، وبيانات التواصل المباشر مع الباحثة.",
+        refsTitle: "المراجع والمصادر الموثقة",
+        refAll: "الكل",
+        refJudicial: "قضائية",
+        refLegislation: "تشريعية",
+        refTech: "تقنية وأكاديمية",
+        contactKicker: "GET IN TOUCH — التواصل",
+        contactTitle: "للتواصل الأكاديمي والمهني مع الباحثة آية سمير",
+        contactDesc: "يسعدني استقبال الملاحظات البحثية، والاستفسارات القانونية والتقنية، ودعوات التعاون العلمي في مجالات تقنيات القانون وحوكمة الذكاء الاصطناعي.",
+        emailLabel: "البريد الإلكتروني",
+        btnPrev: "الصفحة السابقة",
+        btnNext: "الصفحة التالية",
+        footerAuthor: "آية سمير — الباحثة في القانون والذكاء الاصطناعي",
+        footerAcademy: "أكاديمية العدالة",
+        footerContact: "التواصل والمراجع",
+        detailCta: "اضغط للتفصيل",
+        swipeHint: "اسحب يمينًا أو يسارًا للتنقل",
+        introKicker: "CHAPTERS I & II — مدخل الموضوع وخصوصيته",
+        axis1Kicker: "AXIS I — المحور الأول",
+        axis2Kicker: "AXIS II — المحور الثاني",
+        axes34Kicker: "AXES III & IV — المحوران الثالث والرابع",
+        axes56Kicker: "AXES V & VI — المحوران الخامس والسادس",
+        discussionKicker: "EXTENDED DISCUSSION — النقاشات التطبيقية",
+        conclusionKicker: "CONCLUSION & REFERENCES — الخاتمة والمراجع",
+        pageTitle: "أثر التلخيص الآلي على سلامة استخلاص الوقائع | آية سمير — AI & LAW",
+        pageDesc: "دراسة قانونية تقنية: أثر التلخيص الآلي على سلامة استخلاص الوقائع — دراسة في إلزامية الإحالة إلى المصدر وصحتها وحجيتها في ضوء أصول القانون وقضاء محكمة النقض المصرية.",
+        noSearchResults: "لا توجد نتائج مطابقة لبحثك.",
+        searchPlaceholder: "ابحث في المحاور والأحكام والتفصيل..."
+      },
+      en: {
+        brandAcademy: "Justice Academy",
+        btnSearch: "Search",
+        navProfile: "1. Researcher",
+        navHome: "2. Study Intro",
+        navJudicial: "3. Judicial",
+        navTechnical: "4. Tech Lab",
+        navAttribution: "5. Attribution",
+        navContestation: "6. Design",
+        navDiscussion: "7. Q&A",
+        navConclusion: "8. Contact",
+        profileOnlyName: "Aya Samir",
+        profilePageKicker: "REFERENCE PROFILE — OPENING PAGE",
+        profilePageTitle: "Researcher Profile & Credentials — Aya Samir",
+        profilePageSub: "Primary reference landing page introducing the researcher's legal and applied AI governance background, with direct entry to the study on Automated Summarization and Fact-Finding Integrity.",
+        btnEnterStudy: "Enter Research Study",
+        heroBadge: "Legal-Tech & AI Governance Study",
+        academyBadge: "JUSTICE ACADEMY",
+        heroTitle: "The Impact of Automated Summarization on the Integrity of Fact-Finding",
+        heroSub: "An authoritative study on mandatory source attribution, evidentiary validity, and legal contestation of AI outputs in light of Egyptian Court of Cassation jurisprudence.",
+        btnOpeningDetails: "Details: Opening & Premise",
+        btnStartStudy: "Begin Research Journey",
+        aboutResearcherKicker: "ABOUT THE RESEARCHER",
+        researcherName: "Aya Samir",
+        researcherTitle: "LL.M. | Legal Technology & AI Governance Researcher",
+        cvBrief: "Legal researcher specializing in Legal Technology, AI Governance, and Data Protection. She holds an LL.M. in Public & Private Law and an LL.B. (English Section, Excellent with Honors, ranked 4th in class) from Ain Shams University, and completed the Applied AI Diploma from the Egyptian Military Technical College (MTC).",
+        cvExpTitle: "Legal Practice Background",
+        cvExpDesc: "Worked as a Junior Associate at Zohdy Law Firm and Nasser Hashem & Partners, and completed legal internships at Shehata & Partners and Baker McKenzie Cairo.",
+        cvTechTitle: "Applied AI & Leadership",
+        cvTechDesc: "Team Leader for the Complaint & Service Quality Center project, alongside the EGTeraVolt AI graduation project, which forecasts electricity consumption using weather data and historical usage to prevent unexpected spikes or drops that impact the electricity company's budget, while providing smart recommendations.",
+        linkAyaLinkedIn: "Aya Samir on LinkedIn",
+        linkJusticeWeb: "Justice Academy Website",
+        linkJusticeYT: "Justice Academy on YouTube",
+        linkJusticeLI: "Justice Academy on LinkedIn",
+        justiceLinksTitle: "Justice Academy Official Channels",
+        justiceWebShort: "Website",
+        policyKicker: "Researcher Policy & Philosophy",
+        policyQuote: "“Legal professionals are not required to compete with technologists in their domain; rather, they must learn enough about technology to perform their legal mandate with excellence.”",
+        policyExplain: "Just as law turned to medicine for bodily integrity and to engineering for structural safety, it now turns to computer science whenever rights depend on the integrity of machine-processed information—serving proactive, remedial, and protective roles.",
+        btnReadPolicyDetail: "Read Full Details",
+        introSectionTitle: "Why This Issue Now? & The Three Levels of Reality",
+        btnIntroDetail: "Details: General Framework",
+        realityTitle: "Three Levels of Reality in Legal Practice",
+        page2Title: "Judicial Foundations: Law Knew the Error Before the Machine",
+        page2Sub: "Examining Egyptian Court of Cassation rulings showing that misattribution and document conflation predate generative AI, alongside standards for material vs. non-material omission.",
+        btnDetailLabel: "Read Details",
+        quizBadge: "Interactive Case — Think Like a Judge (Appeal No. 1995/64 JY)",
+        quizQuestion: "If the sale contract (Document 1) is ruled forged and void, does invalidity automatically extend to the handwritten draft (Document 2)?",
+        quizOptA: "A) Yes, invalidity of the instrument automatically voids the underlying transaction.",
+        quizOptB: "B) No, the second document must be examined independently; invalidity of one deed does not void the transaction itself.",
+        quizOptC: "C) The draft alone suffices to prove the transaction without verification.",
+        materialityTitle: "Four Standards of Materiality & Judicial Discretion",
+        page3Title: "Technical Understanding & The 6-Type Error Lab",
+        page3Sub: "Extractive vs. Abstractive summarization, the 6 legal distortion patterns, the 99% accuracy paradox, and scientific evaluation benchmarks.",
+        workedExTitle: "Comparative Worked Example on the Same Statement",
+        errorLabTitle: "Interactive Lab: Six Legal Distortion Types",
+        clickToRead: "Click any card for full details",
+        paradoxBadge: "The 99% Accuracy Paradox",
+        paradoxTitle: "10 errors out of 1,000 facts = 99% overall accuracy, yet 25% material failure!",
+        paradoxDesc: "If a case file contains 1,000 facts with only 20 legally material facts, and 5 errors strike those 20 material facts, the 99% headline score masks a 25% corruption of the case's core pillars.",
+        page4Title: "Source Attribution, Evidentiary Value & Data Privacy",
+        page4Sub: "Separating technical integrity of an electronic record from factual accuracy of its content, plus Personal Data Protection Law No. 151/2020.",
+        btnAttrDetail: "Details: Source Attribution",
+        btnAttrSim: "Attribution Verification Simulation",
+        btnEvidDetail: "Details: Evidence & Privacy",
+        attrTitle: "Pillars of Source Attribution",
+        evidTitle: "Six Independent Evidentiary Questions",
+        privTitle: "Privacy & Data Protection Controls (Law No. 151/2020)",
+        page5Title: "Legal Contestation & Preventive Safeguards (Legal by Design)",
+        page5Sub: "Three-step contestation protocol, six legal grounds, boundaries of expert testimony, and eight testable engineering safeguards.",
+        contStepsTitle: "Three Contestation Steps",
+        contGroundsTitle: "Contestation Grounds & Expert Boundaries",
+        govTitle: "Civil Code Governance & NIST AI RMF 1.0",
+        designTitle: "Eight Preventive Safeguards (Legal by Design)",
+        page6Title: "Applied Discussions & Comparative Questions",
+        page6Sub: "Article 310 Criminal Procedure (Laws 150/1950 & 174/2025), review ROI paradox, detecting material omission via supervised learning, and lost original evidence.",
+        page7Title: "Conclusion, Verified References & Contact",
+        page7Sub: "Core conclusions of the study, 16 verified judicial, legislative, and technical references, and direct contact channels.",
+        refsTitle: "Verified Legal & Technical References",
+        refAll: "All",
+        refJudicial: "Judicial",
+        refLegislation: "Legislation",
+        refTech: "Technical & Academic",
+        contactKicker: "GET IN TOUCH",
+        contactTitle: "Connect with Researcher Aya Samir",
+        contactDesc: "I welcome academic inquiries, legal-tech collaborations, and research discussions on AI governance and legal fact-finding integrity.",
+        emailLabel: "Email",
+        btnPrev: "Previous Page",
+        btnNext: "Next Page",
+        footerAuthor: "Aya Samir — Legal Technology & AI Governance Researcher",
+        footerAcademy: "Justice Academy",
+        footerContact: "Contact & References",
+        detailCta: "Read Details",
+        swipeHint: "Swipe left or right to switch pages",
+        introKicker: "CHAPTERS I & II — INTRODUCTION & SCOPE",
+        axis1Kicker: "AXIS I — JUDICIAL FOUNDATIONS",
+        axis2Kicker: "AXIS II — TECHNICAL UNDERSTANDING",
+        axes34Kicker: "AXES III & IV — ATTRIBUTION & PRIVACY",
+        axes56Kicker: "AXES V & VI — CONTESTATION & GOVERNANCE",
+        discussionKicker: "EXTENDED DISCUSSION — APPLIED QUESTIONS",
+        conclusionKicker: "CONCLUSION & REFERENCES",
+        pageTitle: "The Impact of Automated Summarization on the Integrity of Fact-Finding | Aya Samir — AI & LAW",
+        pageDesc: "Legal-tech and AI governance study on the impact of automated summarization on fact-finding integrity, source attribution, and evidentiary validity under Egyptian Court of Cassation jurisprudence.",
+        noSearchResults: "No matching results found.",
+        searchPlaceholder: "Search topics, rulings, and details..."
+      }
+    };
+
+    const DETAIL_DATA = {
+      "literary-opening": {
+        kicker: { ar: "الافتتاح والمنطلق", en: "OPENING & PREMISE" },
+        title: { ar: "دور القانون الاستباقي والعلاجي والحمائي", en: "Proactive, Remedial, and Protective Roles of Law" },
+        ref: { ar: "التفصيل: الافتتاح والمنطلق", en: "Details: Opening & Premise" },
+        paragraphs: {
+          ar: [
+            "إنَّ القانون لا يُوضع لهوًا، ولا يترك أمرًا سهوًا، وإنما يُوضع القانون لحفظ الحقوق، وسلامة الإنسان، وسلامة ما وهبه إيّاه الرحمن.",
+            "ودورنا نحن رجال القانون هو دور استباقيّ؛ حتى لا تتفاقم مخاطره، ودور علاجيّ؛ لمواجهة ما بدأ من تلك المخاطر، ودور أيضًا حمائيّ للذكاء الاصطناعي ذاته؛ كي لا نُحجّم نموّه، ولا نُعيق تطوّره.",
+            "وهذا ما يدعونا إلى دراسة التقنية، لا لننازع أهلها في اختصاصهم، وإنما لنحسن نحن أداء اختصاصنا. فليس مطلوبًا من رجل القانون أن يكون صانع الآلة، ولكن قد يصبح من اللازم له أن يفهم من طبيعة عملها القدر الذي يمكّنه من تقدير آثارها.",
+            "وكما استعان القانون بالطب حين اتصلت الحقوق بسلامة الجسد، وبالهندسة حين اتصلت المسؤولية بسلامة البناء، فإنه يستعين اليوم بعلوم الحاسب حين تتصل الحقوق بسلامة المعلومات التي تُعالجها الآلة.",
+            "إننا هنا لا نكون بصدد التساؤل عن قدرة الآلة على فهم القانون فحسب، وإنما عن أمانتها في نقل المعلومات التي نُعمل عليها القانون. وبين الأمرين فارق بالغ الأهمية."
+          ],
+          en: [
+            "Law is never enacted idly; it exists to safeguard rights and human integrity. Regarding artificial intelligence, legal professionals bear three duties: a proactive role to prevent escalating harm, a remedial role to address emerging risks, and a protective role for AI itself so innovation is not stifled.",
+            "Legal professionals do not study technology to compete with engineers in their craft, but to perform their own legal mandate effectively. A jurist need not build the machine, yet must understand enough of how it works to evaluate its legal consequences.",
+            "Just as law turned to medicine when rights touched bodily integrity and to engineering when liability touched structural safety, it now turns to computer science when rights depend on machine-processed information.",
+            "The primary question is not merely whether the machine understands the law, but whether it faithfully preserves the facts upon which we apply the law."
+          ]
+        }
+      },
+      "axis1-intro": {
+        kicker: { ar: "الإطار العام — الفصل الأول", en: "GENERAL FRAMEWORK — CHAPTER I" },
+        title: { ar: "لماذا هذه المسألة؟ ولماذا الآن؟", en: "Why This Issue, and Why Now?" },
+        ref: { ar: "التفصيل: الفصل الأول [1]", en: "Details: Chapter I [1]" },
+        paragraphs: {
+          ar: [
+            "إن الذكاء الاصطناعي ليس وليد اليوم، ولكن مما استجدّ في واقعنا المعاصر اتساع نطاق استخدامه، وتيسّر الوصول إلى أدواته، ودخوله في مجالات لم يكن عامة الناس يألفون استخدامه فيها.",
+            "ولكن هل يستوي أن نستعين بالذكاء الاصطناعي في اقتراح فيلم نشاهده، وأن نستعين به في تلخيص أوراق دعوى قد يتوقف الفصل فيها على سلامة استخلاص واقعة من الوقائع؟ بالطبع لا. وليس مردّ هذا الاختلاف بالضرورة إلى التقنية في ذاتها، وإنما إلى طبيعة المحل الذي تُستخدم فيه، وطبيعة الحقوق التي قد تتأثر باستخدامها.",
+            "ولعل من أبرز ما شهدناه في مصر مؤخرًا ما أُعلن في منتصف نوفمبر من عام 2026 عن إتاحة أدوات الذكاء الاصطناعي لأعضاء النيابة العامة، للمساعدة في تحليل أوراق القضايا، وتلخيصها، ومقارنة أقوال أطرافها، واقتراح ما يلزم لاستيفاء التحقيقات [1].",
+            "نحن نُعرب عن تقديرنا لكل ما يُرجى منه تطوير منظومة العدالة، وتيسير أعمالها، وتوفير الوقت والجهد للقائمين عليها. ولكننا إذ نتطلع إلى عدالة ناجزة، لا ينبغي أن نختزل مفهوم الإنجاز في السرعة وحدها؛ فالصحة والسرعة وجهان للعدالة الناجزة.",
+            "وأود أن أوضح منذ البداية أننا لا نزعم في هذه الدراسة وقوع خطأ بعينه في أي نظام تستخدمه النيابة العامة المصرية، ولا ندّعي علمنا بتفاصيل تصميم تلك الأنظمة؛ وإنما ننطلق من واقع استخدام التقنية كما أُعلن عنه، ومن علمنا بما قد يعرض للتقنية من أخطاء في ضوء الأبحاث العلمية، لنستعد له قانونيًا ومعرفيًا."
+          ],
+          en: [
+            "While AI is not new, its rapid democratization and entry into high-stakes domains is unprecedented. Recommending a film is fundamentally different from summarizing a case file where rights and liberties hang on accurate fact-finding.",
+            "In mid-November 2026, Egypt announced the deployment of AI tools to assist Public Prosecution members in analyzing case files, summarizing records, comparing statements, and suggesting investigative steps [1].",
+            "While we appreciate efficiency gains, prompt justice cannot be reduced to speed alone—accuracy and speed are twin pillars. This study does not allege any error in any specific deployed system; rather, it examines documented scientific error modes to build proactive legal readiness."
+          ]
+        }
+      },
+      "axis2-intro": {
+        kicker: { ar: "التأصيل القضائي", en: "JUDICIAL FOUNDATIONS" },
+        title: { ar: "حين عرف القانون الخطأ قبل أن تعرفه الآلة", en: "Law Recognized Fact Distortion Before AI" },
+        ref: { ar: "الطعون 4706/69ق، 1995/64ق، 4738/58ق، 11279/64ق", en: "Cassation Appeals 4706/69, 1995/64, 4738/58, 11279/64" },
+        paragraphs: {
+          ar: [
+            "لا نبدأ من التقنية وكأن القانون لم يعرف من المسائل شيئًا قبل ظهورها، وإنما نبدأ مما عرفه القانون لنبحث في ضوئه ما استحدثته التقنية. فقد استعرض قضاء محكمة النقض المصرية صورًا واضحة للخطأ في الإسناد والخلط بين المستندات قبل انتشار أدوات الذكاء الاصطناعي التوليدي.",
+            "إشكالية تحريف مؤدى الأقوال قديمة، وإشكالية الخلط بين المستندات قديمة، وإشكالية بناء الاستدلال على ما لا أصل له في الأوراق قديمة. والذي استجد هو وسيلةٌ قد ينشأ عنها خطأ من جنس ما عرفناه.",
+            "وفي الوقت ذاته، ليس كل إغفال في التلخيص خطأً، وليس كل خطأ في التلخيص مؤثرًا قانونًا؛ فمناط العيب في الخطأ في الإسناد هو اتصاله بما أثر في اقتناع المحكمة. أما سلطة القاضي في تقدير الأدلة وطرح ما لا يطمئن إليه فلا يجوز نقلها إلى نظام التلخيص قبل أن تتاح للقاضي فرصة العلم بالدليل وتقديره."
+          ],
+          en: [
+            "Egyptian Court of Cassation jurisprudence addressed misattribution of witness testimony, conflation of distinct documents, and reasoning unsupported by case records long before generative AI.",
+            "Not every omission in a summary is unlawful, nor is every error legally fatal: the test is whether the error affected the court's conviction. Crucially, judicial discretion to weigh or discard evidence cannot be delegated to a summarization model before the judge has had the opportunity to inspect the record."
+          ]
+        }
+      },
+      "axis4-intro": {
+        kicker: { ar: "المحور الثالث — الإحالة إلى المصدر", en: "AXIS III — SOURCE ATTRIBUTION" },
+        title: { ar: "من أين أتيت بهذه المعلومة؟", en: "Where Did This Claim Come From?" },
+        ref: { ar: "التفصيل: الإحالة للمصدر | FactCC [11]", en: "Details: Source Attribution | FactCC [11]" },
+        paragraphs: {
+          ar: [
+            "لو استعنت بنظام لتلخيص مائة صفحة من أوراق الدعوى، ثم اضطررت في كل مرة إلى إعادة قراءتها كلها من بدايتها إلى نهايتها للتحقق مما أورده، فقد تقل الفائدة التي رجوتها من الاستعانة به.",
+            "لذلك نطرح مسألة الإحالة إلى المصدر: بيانًا يصاحب المعلومة الواردة في مخرج نظام الذكاء الاصطناعي، يحدد المصدر الذي تُنسب إليه تلك المعلومة، بما يتيح الرجوع إليه وفحص صحة إسنادها وسلامة دلالتها.",
+            "ولكن وجود الإحالة ليس نهاية التحقيق، وإنما بدايته؛ فقد تكون الإحالة إلى مستند موجود بالفعل لكنه لا يتضمن المعلومة المنسوبة إليه، أو لا يدل المقطع المحال إليه على المعنى الذي انتهى إليه الملخص، أو قد يغفل الملخص معلومة جوهرية رغم صحة إحالاته."
+          ],
+          en: [
+            "If a lawyer must re-read 100 pages from scratch to verify an AI summary, the tool loses practical value. Source attribution attaches a pinpoint citation (document, page, paragraph) to each generated claim so the jurist can jump directly to the primary record.",
+            "Yet attribution is the start—not the end—of verification: a cited passage may not support the summary's inference, or the summary may omit a decisive counter-fact even when every cited line is accurate."
+          ]
+        }
+      },
+      "axis4-sim": {
+        kicker: { ar: "محاكاة تطبيقية", en: "APPLIED SIMULATION" },
+        title: { ar: "فحص الإحالة في المحضر الافتراضي", en: "Verifying Attribution in a Simulated Record" },
+        ref: { ar: "التفصيل: محاكاة فحص الإحالة", en: "Details: Attribution Verification" },
+        paragraphs: {
+          ar: [
+            "المخرج الآلي: «أكد الشاهد حضور المتهم دون أن يستطيع تحديد محدث الإصابة.»",
+            "الإحالة المرفقة: محضر افتراضي، ص12، فقرة 3.",
+            "النص الأصلي عند فتح الإحالة: «رأيت المتهم بين الحاضرين، ولكنني لم أتمكن من تحديد الشخص الذي أحدث إصابة المجني عليه.»",
+            "النتيجة التحقيقية: الإحالة قابلة للفتح والتحقق المباشر وتثبت صحة الإسناد وسلامة الدلالة، مع بقاء ضرورة التحقق من عدم وجود إغفال لأقوال أخرى مؤثرة في المحضر."
+          ],
+          en: [
+            "AI Output: “The witness confirmed the defendant's presence without being able to identify the perpetrator of the injury.”",
+            "Attached Pinpoint: Simulated Transcript, p. 12, para. 3.",
+            "Primary Text: “I saw the defendant among those present, but I could not identify who inflicted the victim's injury.”",
+            "Verification Result: Direct jump confirms faithful attribution and preserved legal meaning, while requiring a completeness check for other material statements."
+          ]
+        }
+      },
+      "axis5-intro": {
+        kicker: { ar: "المحور الرابع — الحجية والخصوصية", en: "AXIS IV — EVIDENTIARY VALUE & PRIVACY" },
+        title: { ar: "هل كل مخرج إلكتروني حجة على ما ورد فيه؟", en: "Does Every Electronic Output Carry Evidentiary Weight?" },
+        ref: { ar: "قانون التوقيع الإلكتروني 15/2004 وقانون حماية البيانات 151/2020", en: "E-Signature Law 15/2004 & Data Protection Law 151/2020" },
+        paragraphs: {
+          ar: [
+            "قبل أن نبحث في حجية أي مخرج إلكتروني منسوب إلى الذكاء الاصطناعي، يجب الفصل بين ست مسائل مستقلة: النسبة، والسلامة، والإسناد، والاتساق، والتغطية، والقيمة القانونية.",
+            "فثبوت صدور المخرج لا يستلزم صحة مضمونه، وسلامته من التغيير لا تستلزم سلامة دلالته، وصحة ما أورده لا تستلزم كفاية ما أورده. ولا يتمتع كل مخرج ينتجه الذكاء الاصطناعي لمجرد وجوده إلكترونيًا بالحجية المقررة للمحررات الإلكترونية المستوفية لشروط قانون التوقيع الإلكتروني رقم 15 لسنة 2004 (المواد 14 و15 و18) [12].",
+            "كما لا يجوز أن نحصر اهتمامنا في المخرج وحده؛ بل يتعين بحث مشروعية إدخال بيانات الموكلين والشهود إلى الأداة ابتداءً في ضوء قانون حماية البيانات الشخصية المصري رقم 151 لسنة 2020 [13] وقواعد السرية المهنية والإجرائية."
+          ],
+          en: [
+            "Six distinct questions must be separated: Attribution (origin), Integrity (no tampering), Record Grounding, Semantic Consistency, Completeness, and Legal Value. Satisfying technical e-signature standards under Law No. 15/2004 (Arts. 14, 15, 18) [12] proves integrity of the file—not truth of its summarized facts.",
+            "Furthermore, compliance begins at input: uploading client or witness data into public AI tools must be evaluated under Egypt's Personal Data Protection Law No. 151/2020 [13] and professional confidentiality obligations."
+          ]
+        }
+      }
+    };
+
+    const AXIS1_POINTS = [
+      {
+        num: "01",
+        title: { ar: "اتساع استخدام أدوات الذكاء الاصطناعي وسهولة الوصول إليها.", en: "Rapid expansion and accessibility of AI tools." },
+        detail: { ar: "إن الذكاء الاصطناعي ليس وليد اليوم، ولكن مما استجدّ في واقعنا المعاصر اتساع نطاق استخدامه، وتيسّر الوصول إلى أدواته، ودخوله في مجالات لم يكن عامة الناس يألفون استخدامه فيها. هذا الانتشار السريع يفرض على رجل القانون وعيًا استباقيًا بطبيعة هذه الأدوات.", en: "AI's rapid mainstreaming across daily workflows requires legal professionals to develop proactive literacy regarding how these tools operate." }
+      },
+      {
+        num: "02",
+        title: { ar: "اختلاف أثر الاستخدام بحسب طبيعة المجال والحقوق المعرضة للتأثر.", en: "Impact varies by domain and the rights at stake." },
+        detail: { ar: "هل يستوي أن نستعين بالذكاء الاصطناعي في اقتراح فيلم نشاهده، وأن نستعين به في تلخيص أوراق دعوى قد يتوقف الفصل فيها على سلامة استخلاص واقعة من الوقائع؟ بالطبع لا. وليس مردّ هذا الاختلاف بالضرورة إلى التقنية في ذاتها، وإنما إلى طبيعة المحل الذي تُستخدم فيه، وطبيعة الحقوق التي قد تتأثر باستخدامها.", en: "Using AI for casual recommendations differs fundamentally from summarizing litigation files where errors directly affect legal rights and judicial outcomes." }
+      },
+      {
+        num: "03",
+        title: { ar: "إعلان إتاحة أدوات مساعدة لأعضاء النيابة العامة لتحليل أوراق القضايا وتلخيصها.", en: "Deployment of AI assistant tools for Public Prosecution case analysis." },
+        detail: { ar: "من أبرز ما شهدناه في مصر مؤخرًا ما أُعلن في منتصف نوفمبر من عام 2026 عن إتاحة أدوات الذكاء الاصطناعي لأعضاء النيابة العامة، للمساعدة في تحليل أوراق القضايا، وتلخيصها، ومقارنة أقوال أطرافها، واقتراح ما يلزم لاستيفاء التحقيقات [1].", en: "In November 2026, Egypt announced AI tools for Public Prosecution members to assist in case analysis, summarization, and statement comparison [1]." }
+      },
+      {
+        num: "04",
+        title: { ar: "الدراسة لا تفترض وقوع خطأ في نظام بعينه؛ بل تبحث الاستعداد القانوني والمعرفي.", en: "Focus on legal readiness rather than alleging specific system flaws." },
+        detail: { ar: "نحن لا نزعم في هذه الدراسة وقوع خطأ بعينه في أي نظام تستخدمه النيابة العامة المصرية، ولا ندّعي علمنا بتفاصيل تصميم تلك الأنظمة أو مستوى أدائها؛ وإنما ننطلق من واقع استخدام التقنية كما أُعلن عنه، ومن علمنا بما قد يعرض للتقنية من أخطاء في ضوء الأبحاث العلمية، لنستعد له قانونيًا ومعرفيًا قبل وقوع الضرر.", en: "This study does not allege errors in any specific deployed tool; it examines documented scientific failure modes to build legal readiness." }
+      }
+    ];
+
+    const REALITY_STAGES = [
+      {
+        num: "01",
+        title: { ar: "الواقع كما حدث", en: "Reality as It Occurred" },
+        desc: { ar: "الحقيقة الواقعية التي وقعت بالفعل، بصرف النظر عن طريقة عرضها.", en: "The actual historical events as they transpired." },
+        detail: { ar: "في العمل القانوني نحتاج إلى العلم بالقانون والعلم بالواقعة. المستوى الأول هو الواقع التاريخي كما حدث في الحقيقة، وهو الأصل الذي يسعى التحقيق القضائي إلى استجلائه عبر وسائل الإثبات المشروعة.", en: "Historical reality is the underlying truth that judicial fact-finding seeks to reconstruct through lawful evidence." }
+      },
+      {
+        num: "02",
+        title: { ar: "الواقع كما ثبت", en: "Reality as Proven" },
+        desc: { ar: "الوقائع التي أمكن إثباتها من خلال الأدلة والأوراق.", en: "Facts established through admissible evidence and records." },
+        detail: { ar: "رجل القانون لا يحكم على علمه الشخصي، بل على الواقع كما أمكن إثباته في أوراق الدعوى ومحاضرها ومستنداتها. فإذا أعملنا علمنا بالقانون على واقعة لم تثبت على النحو المعروض، اختل التكييف والتطبيق معًا.", en: "Jurists adjudicate on proven facts in the case file—never personal knowledge. Distorting proven facts breaks legal qualification." }
+      },
+      {
+        num: "03",
+        title: { ar: "الواقع كما لُخِّص", en: "Reality as Summarized" },
+        desc: { ar: "الصورة التي وصلت إلى رجل القانون بعد تدخل وسيط تقني.", en: "The representation delivered after an AI intermediary condenses the file." },
+        detail: { ar: "إذا تدخل الذكاء الاصطناعي بأن اختصر الأوراق أو أعاد صياغة أقوال أصحابها، فإن السؤال الذي يسبق قدرة الآلة على فهم القانون هو: هل استطاعت أن تحفظ دلالة المعلومات التي سنُعمل نحن القانون عليها؟", en: "When AI mediates the record, the threshold question is whether it preserved the exact evidentiary meaning upon which law is applied." }
+      }
+    ];
+
+    const CASSATION_CASES = [
+      {
+        badge: { ar: "الحكم الأول — إسناد أقوال الشاهد", en: "Ruling I — Witness Misattribution" },
+        title: { ar: "الطعن الجنائي رقم 4706 لسنة 69 قضائية", en: "Criminal Appeal No. 4706 / 69 JY" },
+        meta: { ar: "جلسة 27 يناير 2003 — المكتب الفني، السنة 54، ص232 [2]", en: "27 Jan 2003 — Technical Bureau, Year 54, p. 232 [2]" },
+        summary: { ar: "نُسب إلى الشاهد ما لا أصل له في التحقيقات، وكان لذلك أثر في الاستدلال، فقضت محكمة النقض بنقض الحكم والإعادة.", en: "Attributing to a witness what had no basis in the investigation record tainted reasoning, resulting in reversal." },
+        detail: { ar: "استند حكم جنائي في الإدانة إلى أقوال شاهد حصلها الحكم بما يفيد أن الطاعنين دون غيرهما هما من اعتديا على المجني عليه. وعند الرجوع إلى أصل التحقيقات تبين أن الشاهد لم يستطع تحديد محدث الإصابات لأن الاعتداء شارك فيه عدة أشخاص. فالمشكلة لم تكن اختلاف ألفاظ بل اختلافًا في الدلالة الإثباتية.", en: "The trial judgment attributed a definitive identification to a witness who had actually stated he could not identify the perpetrator among multiple assailants—a decisive shift in evidentiary meaning." }
+      },
+      {
+        badge: { ar: "الحكم الثاني — الخلط بين المستندات", en: "Ruling II — Document Conflation" },
+        title: { ar: "الطعن المدني رقم 1995 لسنة 64 قضائية", en: "Civil Appeal No. 1995 / 64 JY" },
+        meta: { ar: "جلسة 23 ديسمبر 2003 — المكتب الفني، السنة 54، ص1377 [3]", en: "23 Dec 2003 — Technical Bureau, Year 54, p. 1377 [3]" },
+        summary: { ar: "عوملت مسودة عقد باعتبارها ذات العقد السابق القضاء برده وبطلانه، بما أدى إلى عدم بحث المستند المختلف.", en: "Treating a handwritten draft as identical to a previously voided typed contract led to failing to examine an independent document." },
+        detail: { ar: "كان النزاع متعلقًا بمستندين: عقد بيع سبق القضاء برده وبطلانه (محرر بالآلة الكاتبة)، ومسودة أخرى (محررة بخط اليد) قُدمت لإثبات التصرف. وعامل الحكم المطعون فيه المسودة باعتبارها ذات العقد المبطل، فرأت محكمة النقض أن هذا الخلط أدى إلى عدم بحث المستند الآخر، فكان الحكم معيبًا بمخالفة الثابت بالأوراق والقصور. وهذا الخلط ذاته يقع في التلخيص الآلي عند إدخال مستندات متعددة دون معرف مستقل.", en: "Conflating two distinct documents—a voided typed contract and a separate handwritten draft—violated the record. The exact same failure occurs in AI summarization when multiple files share parties without distinct document IDs." }
+      }
+    ];
+
+    const MATERIALITY_POINTS = [
+      {
+        num: "01",
+        title: { ar: "ليس كل اختلاف بين الأصل والملخص خطأً مؤثرًا قانونًا.", en: "Not every divergence from the original is legally material." },
+        detail: { ar: "أكدت محكمة النقض في الطعن رقم 4738 لسنة 58 قضائية (جلسة 15 مايو 1990) [4] أن مناط العيب في الخطأ في الإسناد هو اتصاله بما أثر في اقتناع المحكمة، لا مجرد الاختلاف في تفصيلات خارجة عن أسباب هذا الاقتناع.", en: "Appeal No. 4738/58 JY (15 May 1990) [4] held that misattribution is reversible only when connected to facts that influenced the court's conviction." }
+      },
+      {
+        num: "02",
+        title: { ar: "وليس كل إغفال عيبًا؛ فالتلخيص بطبيعته يقوم على الانتقاء.", en: "Not every omission is a defect; summarization requires selection." },
+        detail: { ar: "لو اشترطنا في التلخيص ألا يغفل شيئًا، لانتفت عن التلخيص وظيفته ابتداءً. السؤال القانوني الحقيقي هو: ماذا أغفل النظام؟ وما أهمية ما أغفله؟ وهل كان مما قد يتغير به وجه النظر في المسألة القانونية؟", en: "Demanding zero omission defeats summarization. The legal test asks what was omitted and whether it could alter the outcome." }
+      },
+      {
+        num: "03",
+        title: { ar: "العبرة بما إذا كانت المعلومة المغفلة مؤثرة في تكوين الاقتناع.", en: "The criterion is impact on judicial conviction or core defenses." },
+        detail: { ar: "الفرق بين الإغفال المقبول والإغفال المعيب يتحدد بمدى اتصال المعلومة المحذوفة بأسباب الاقتناع القضائي أو أوجه الدفاع الجوهرية في النزاع.", en: "Acceptable condensation ends where omission touches essential defenses or dispositive reasoning." }
+      },
+      {
+        num: "04",
+        title: { ar: "سلطة القاضي في تقدير الأدلة لا تنتقل إلى نظام التلخيص.", en: "Judicial discretion to weigh evidence cannot be delegated to AI." },
+        detail: { ar: "أقرت محكمة النقض لمحكمة الموضوع في الطعن رقم 11279 لسنة 64 قضائية (جلسة 15 مايو 1996) [5] سلطة الأخذ بما تطمئن إليه وطرح ما عداه. ولكن ما يجوز للقاضي استبعاده بعد تمحيصه لا يجوز لنظام التلخيص استبعاده قبل أن تتاح للقاضي فرصة العلم به وتقديره.", en: "Appeal No. 11279/64 JY (15 May 1996) [5] affirms the trial judge's discretion—yet an AI filter cannot silently discard evidence before the judge ever sees it." }
+      }
+    ];
+
+    const SUMMARIZATION_TYPES = [
+      {
+        num: "01",
+        title: { ar: "التلخيص الاستخراجي (Extractive Summarization)", en: "Extractive Summarization" },
+        desc: { ar: "ينتقي أجزاء أو عبارات من النص الأصلي ويوردها في الملخص. قد يحافظ على الألفاظ، لكنه لا يضمن حفظ السياق والدلالة.", en: "Selects verbatim spans from the source text; preserves wording but can sever crucial context." },
+        detail: { ar: "يقوم التلخيص الاستخراجي على انتقاء جمل أو مقاطع من النص الأصلي كما هي. ورغم أنه يحفظ الألفاظ، إلا أنه ليس مأمونًا دائمًا؛ لأن اقتطاع عبارة صحيحة بألفاظها من سياقها (مثل حذف استثناء أو شرط في الفقرة التالية) قد يغير ما يُفهم منها تمامًا. فلا تكفي سلامة اللفظ لضمان سلامة الدلالة.", en: "Extracting verbatim sentences can still distort legal meaning if an exception, condition, or qualifier in the adjacent paragraph is dropped." }
+      },
+      {
+        num: "02",
+        title: { ar: "التلخيص التجريدي / التوليدي (Abstractive Summarization)", en: "Abstractive Summarization" },
+        desc: { ar: "يعيد التعبير عن المعلومات بصياغة جديدة قد لا ترد حرفيًا في الأصل. يتطلب التحقق من عدم إنشاء معنى جديد.", en: "Generates new phrasing based on learned probabilities; requires strict verification against hallucinated meaning." },
+        detail: { ar: "النماذج اللغوية التوليدية تتعلم أنماطًا وعلاقات لغوية وتقدّر احتمالات الوحدات اللغوية التالية. ولكن احتمال مناسبة العبارة لغويًا ليس هو احتمال صحتها قانونيًا! فقد تكون العبارة حسنة الصياغة وسليمة التركيب، ومع ذلك لا يكون لها أصل في المستندات.", en: "Generative models predict fluent tokens, not legal truth. A grammatically polished sentence may have zero grounding in the record." }
+      }
+    ];
+
+    const SUMMARIZATION_EXAMPLES = [
+      {
+        label: { ar: "الاستخراجي", en: "Extractive" },
+        text: { ar: "«لم يتمكن من تحديد الشخص الذي أحدث إصابة المجني عليه.»", en: "“Could not identify the person who caused the victim's injury.”" },
+        badge: { ar: "انتقاء حرفي", en: "Verbatim Span" },
+        color: "border-gold/50",
+        detail: { ar: "في التلخيص الاستخراجي انتقينا عبارة من النص الأصلي كما هي. لكن لاحظ أن حذف الجزء الأول (حضور المتهم بين الحاضرين) قد يفقد القارئ معلومة مهمة إذا كانت الدعوى تتعلق بتحديد نطاق التواجد في مسرح الواقعة.", en: "Verbatim selection preserved the denial of identification, yet dropping the first clause (the defendant's presence at the scene) omits a fact that may matter to presence-at-scene issues." }
+      },
+      {
+        label: { ar: "التجريدي السليم", en: "Faithful Abstractive" },
+        text: { ar: "«أكد الشاهد حضور المتهم، دون أن يحدد محدث الإصابة.»", en: "“The witness confirmed the defendant's presence without identifying the perpetrator.”" },
+        badge: { ar: "حفظ الدلالة", en: "Meaning Preserved" },
+        color: "border-emerald-600/50",
+        detail: { ar: "في هذه الصورة أعدنا صياغة النص بألفاظ جديدة مع حفظ دلالته القانونية الكاملة: إثبات الحضور مع نفي تحديد محدث الإصابة.", en: "Rephrased cleanly while preserving both legal propositions: presence confirmed, perpetrator unidentified." }
+      },
+      {
+        label: { ar: "التجريدي المعيب", en: "Distorted Abstractive" },
+        text: { ar: "«أكد الشاهد أن المتهم هو الذي أحدث الإصابة.»", en: "“The witness confirmed that the defendant inflicted the injury.”" },
+        badge: { ar: "تحريف قاتل", en: "Fatal Distortion" },
+        color: "border-red-600/50",
+        detail: { ar: "في هذه الصورة لم نعد نعبر عن مدلول النص الأصلي، وإنما أنشأنا مدلولًا آخر ينقلب به الدليل من عجزٍ عن التحديد إلى إسنادٍ مباشر للجريمة، وهو ما يبطل الاستدلال.", en: "Inverts an inability to identify into a direct accusation of guilt—invalidating any reasoning built upon it." }
+      }
+    ];
+
+    const ERROR_LAB_ITEMS = [
+      {
+        type: { ar: "الشخص", en: "Entity / Actor" },
+        icon: "user-check",
+        orig: { ar: "تسلّم الوكيل المبلغ", en: "The agent received the sum" },
+        dist: { ar: "تسلّم الموكل المبلغ", en: "The principal received the sum" },
+        detail: { ar: "تبديل صفة القابض من الوكيل إلى الموكل يغيّر أثر التصرف في الذمة المالية ومسؤولية التسليم وإثبات الوكالة وحدودها.", en: "Swapping agent and principal alters financial liability, agency scope, and delivery proof." }
+      },
+      {
+        type: { ar: "الفعل", en: "Legal Act" },
+        icon: "file-check-2",
+        orig: { ar: "عرض المدين الوفاء", en: "The debtor tendered payment" },
+        dist: { ar: "وفّى المدين بالدين", en: "The debtor paid the debt" },
+        detail: { ar: "تحويل «عرض الوفاء» (الذي قد يُرفض أو يخضع لإجراءات العرض والإيداع) إلى «الوفاء الفعلي» يقلب المركز القانوني من مدين لم تبرأ ذمته بعد إلى ذمة بريئة بالكامل.", en: "Turning a tender of payment into completed discharge reverses the debtor's legal status." }
+      },
+      {
+        type: { ar: "الزمن", en: "Timeline" },
+        icon: "clock",
+        orig: { ar: "وقع الإجراء بعد انتهاء الميعاد", en: "Filed after the statutory deadline" },
+        dist: { ar: "وقع الإجراء قبل انتهاء الميعاد", en: "Filed before the statutory deadline" },
+        detail: { ar: "تبديل ظرف زماني واحد (بعد ← قبل) يحوّل الإجراء من ساقط أو غير مقبول شكلًا إلى إجراء صحيح مقبول في الميعاد القانوني.", en: "Flipping a single preposition (after vs. before) turns a time-barred filing into a valid one." }
+      },
+      {
+        type: { ar: "النفي", en: "Negation" },
+        icon: "ban",
+        orig: { ar: "لم يقر المتهم بارتكاب الواقعة", en: "The defendant did not confess" },
+        dist: { ar: "أقر المتهم بارتكاب الواقعة", en: "The defendant confessed" },
+        detail: { ar: "إسقاط أداة النفي «لم» يقلب الإنكار التام إلى اعتراف صريح، وهو من أخطر صور الخطأ في النماذج اللغوية عند القياس بمؤشرات التشابه النصي وحدها.", en: "Dropping a single negation flips denial into confession while still scoring high on lexical overlap." }
+      },
+      {
+        type: { ar: "اليقين", en: "Certainty" },
+        icon: "gauge",
+        orig: { ar: "رجّح الخبير حدوث التلف لهذا السبب", en: "Expert deemed this cause probable" },
+        dist: { ar: "أكد الخبير أن هذا هو سبب التلف", en: "Expert confirmed this as the cause" },
+        detail: { ar: "تحويل الترجيح والاحتمال الفني إلى جزم ويقين قاطع يضلل المحكمة بشأن درجة ثبوت علاقة السببية في التقارير الفنية.", en: "Upgrading technical probability into certainty misleads the court on causation." }
+      },
+      {
+        type: { ar: "الإسناد", en: "Attribution" },
+        icon: "quote",
+        orig: { ar: "قرر المدعي أن المدعى عليه مدين له", en: "Plaintiff alleged defendant owes him" },
+        dist: { ar: "أقر المدعى عليه بمديونيته", en: "Defendant admitted owing the debt" },
+        detail: { ar: "نسبة ادعاءٍ صادر عن الخصم المدعي باعتباره إقرارًا صادرًا عن المدعى عليه يقلب عبء الإثبات ويخلق دليلًا غير موجود في الأوراق.", en: "Converting an opponent's allegation into an admission reverses the burden of proof." }
+      }
+    ];
+
+    const EVALUATION_CARDS = [
+      {
+        badge: "2004",
+        title: { ar: "ROUGE-L (Chin-Yew Lin)", en: "ROUGE-L (Chin-Yew Lin)" },
+        desc: { ar: "يقيس التشابه النصي عبر أطول تتابع مشترك، ولا يثبت وحده سلامة الدلالة القانونية.", en: "Measures longest common subsequence overlap; cannot verify legal truth." },
+        detail: { ar: "إذا حقق نظام تلخيص درجة ROUGE-L بلغت 92%، فلا تطعن المحامية في النسبة الحسابية فورًا، بل تسأل الخبير: هل المعيار يقيس صحة المعلومات أم التشابه اللفظي؟ فجملتا «لم يشاهد المتهم» و«شاهد المتهم» تحققان درجة ROUGE عالية رغم تناقضهما القانوني التام! [9]", en: "A 92% ROUGE-L score measures surface word overlap, not truthfulness—contradictory sentences differing by one negation still score high [9]." }
+      },
+      {
+        badge: "2020",
+        title: { ar: "Maynez et al. & FactCC", en: "Maynez et al. & FactCC" },
+        desc: { ar: "دراسات حول الأمانة الوقائعية واستخراج المقاطع الداعمة من الأصل.", en: "Research on faithfulness and factual consistency verification." },
+        detail: { ar: "تناول بحث Maynez (2020) [7] مشكلة الأمانة والاتساق الوقائعي في التلخيص التجريدي، بينما طور بحث FactCC (Kryscinski et al., 2020) [11] نموذجًا للتحقق من اتساق الجملة الملخصة مع المصدر واستخراج المقطع الداعم.", en: "Maynez et al. (2020) [7] analyzed hallucinations in abstractive summaries, while FactCC (2020) [11] verifies sentence-level consistency against source spans." }
+      },
+      {
+        badge: "2021",
+        title: { ar: "FRANK Benchmark", en: "FRANK Benchmark" },
+        desc: { ar: "تصنيف صور الأخطاء الوقائعية واختبار قدرة المقاييس على كشفها.", en: "Taxonomy of factual errors and metric limitations." },
+        detail: { ar: "درس بحث FRANK (Pagnoni et al., 2021) [8] أنماط الأخطاء الوقائعية التي تقع فيها أنظمة التلخيص (مثل أخطاء الكيانات والأفعال والإسناد) وأثبت قصور كثير من وسائل التقييم التلقائي عن رصدها.", en: "FRANK (2021) [8] categorized entity, predicate, and attribution errors, demonstrating why automated metrics miss legal-style distortions." }
+      },
+      {
+        badge: "2025",
+        title: { ar: "CaseSumm (25,600 حكم)", en: "CaseSumm (25,600 Rulings)" },
+        desc: { ar: "تقييم تلخيص أحكام المحكمة العليا الأمريكية ومقارنته بتقييم الخبراء.", en: "Evaluating US Supreme Court summarization vs. human experts." },
+        detail: { ar: "نُشر بحث CaseSumm في 2025 [10] مستفيدًا من نحو 25,600 حكم للمحكمة العليا الأمريكية، وأظهر اختلافًا بين التقييم الآلي وتقييم الخبراء البشر، مما يثبت أن سلامة التلخيص القانوني لا يكفي فيها مؤشر آلي منفرد.", en: "Analyzing ~25,600 US Supreme Court rulings, CaseSumm (2025) [10] showed divergences between automatic metrics and human legal expert ratings." }
+      }
+    ];
+
+    const ATTRIBUTION_CARDS = [
+      { title: { ar: "التعريف", en: "Definition" }, desc: { ar: "بيان يرافق المعلومة ويحدد المستند والصفحة والمقطع.", en: "Pinpoint metadata naming the document, page, and paragraph." }, detail: { ar: "الإحالة إلى المصدر هي بيان يصاحب المعلومة الواردة في مخرج نظام الذكاء الاصطناعي، يحدد المستند والصفحة والفقرة التي تُنسب إليها تلك المعلومة، لتوفير وقت المراجعة الشاملة دون التضحية بالدقة.", en: "Provides an exact verifiable pointer for every summarized claim." } },
+      { title: { ar: "الوظيفة", en: "Function" }, desc: { ar: "تمكّن المستخدم من الرجوع للأصل وفحص الإسناد والدلالة.", en: "Enables direct jump to primary evidence for verification." }, detail: { ar: "الوظيفة الجوهرية للإحالة هي تمكين القاضي أو المحامي من القفز مباشرة إلى موضع الدليل في أوراق الدعوى وفحص صحة نسبة القول وسلامة دلالته.", en: "Allows jurists to inspect primary evidence instantly without re-reading the entire file." } },
+      { title: { ar: "الحدود", en: "Limits" }, desc: { ar: "وجود إحالة لا يعني بالضرورة أنها تدعم النتيجة المستخلصة.", en: "A valid link does not guarantee the passage supports the claim." }, detail: { ar: "قد تكون الإحالة إلى مستند موجود بالفعل، لكن المستند لا يتضمن المعلومة، أو يكون المقطع المحال إليه لا يدل على المعنى الذي استخلصه الملخص. فالإحالة ليست نهاية التحقيق بل بدايته.", en: "Attribution is a starting check; jurists must still verify semantic support." } },
+      { title: { ar: "الإغفال", en: "Omission" }, desc: { ar: "قد تصح جميع الإحالات ومع ذلك يُغفل الملخص معلومة جوهرية.", en: "Accurate citations can still coexist with material omission." }, detail: { ar: "حتى لو صحت جميع الإحالات المذكورة في الملخص، يظل الخطر قائمًا في أن يكون الملخص قد حذف معلومة جوهرية يتغير بها وجه الرأي في النزاع؛ وهنا تظهر الحاجة لتعليم الآلة ما هو جوهري قانونًا بتعاون رجل القانون والمهندس.", en: "Requires legal-engineering collaboration to define materiality criteria." } }
+    ];
+
+    const EVIDENTIARY_CARDS = [
+      { num: "01", title: { ar: "النسبة", en: "Origin Attribution" }, desc: { ar: "هل ثبت صدور هذا المخرج عن النظام الذي نُسب إليه؟", en: "Is the output proven to originate from the claimed system?" }, detail: { ar: "تتعلق النسبة بالتحقق التقني والقانوني من أن الملف أو الملخص المقدم صدر فعلًا عن نظام الذكاء الاصطناعي المنسوب إليه، وليس من مصدر آخر.", en: "Establishes technical provenance of the generated record." } },
+      { num: "02", title: { ar: "السلامة", en: "Record Integrity" }, desc: { ar: "هل بقي على حالته دون تعديل؟", en: "Has the output remained unaltered since generation?" }, detail: { ar: "تتعلق السلامة بالتحقق من عدم تعرض المخرج لأي تعديل أو تحريف لاحق بعد صدوره، قياسًا على ضوابط سلامة المحررات في قانون التوقيع الإلكتروني 15 لسنة 2004 (المواد 14، 15، 18) [12].", en: "Mirrors electronic record integrity rules under Law No. 15/2004 (Arts. 14, 15, 18) [12]." } },
+      { num: "03", title: { ar: "الإسناد", en: "Source Grounding" }, desc: { ar: "هل له أصل في أوراق الدعوى؟", en: "Does every claim have an actual basis in the case file?" }, detail: { ar: "حتى مع ثبوت نسبة المخرج وسلامته من التعديل، قد يتضمن معلومة مختلقة لا أصل لها في أوراق الدعوى؛ لأن التوقيع أو السلامة التقنية لا يثبتان صحة الواقعة بذاتها.", en: "Technical integrity never proves substantive factual truth." } },
+      { num: "04", title: { ar: "الاتساق", en: "Semantic Consistency" }, desc: { ar: "هل حُفظت دلالة المعلومات؟", en: "Was legal meaning preserved without distortion?" }, detail: { ar: "يجب التحقق من أن المخرج نقل المعلومات من الأوراق على وجه يحفظ دلالتها القانونية دون تحريف في النفي أو الزمن أو الإسناد.", en: "Verifies negation, timelines, actors, and certainty remained intact." } },
+      { num: "05", title: { ar: "التغطية", en: "Completeness" }, desc: { ar: "هل أغفل معلومات جوهرية؟", en: "Were any dispositive facts or defenses omitted?" }, detail: { ar: "قد يصدق كل ما ورد في المخرج ومع ذلك يكون معيبًا لأنه أغفل دفاعًا جوهريًا أو استثناءً يتوقف عليه فهم الواقعة.", en: "A summary can be true in what it states yet defective in what it omits." } },
+      { num: "06", title: { ar: "القيمة القانونية", en: "Legal Weight" }, desc: { ar: "ما حجيته بحسب غرض تقديمه؟", en: "What evidentiary weight does it carry for its purpose?" }, detail: { ar: "تتحدد القيمة القانونية للمخرج في ضوء الغرض الذي قُدّم من أجله، ولا يجوز نقل أحكام الإثبات المدني والتجاري إلى الإثبات الجنائي دون مراعاة اختلاف القواعد الحاكمة لكل مجال.", en: "Civil/commercial e-record rules cannot be blindly transplanted into criminal proof." } }
+    ];
+
+    const PRIVACY_CARDS = [
+      { title: { ar: "السند القانوني قبل الإدخال", en: "Lawful Basis Before Input" }, desc: { ar: "هل توجد مشروعية وسند لمعالجة أوراق الدعوى في أداة عامة؟", en: "Is there lawful authority to upload case records to public tools?" }, detail: { ar: "قبل إدخال بيانات الموكلين وأقوال الشهود وعناوينهم إلى أي أداة ذكاء اصطناعي متاحة للجمهور، يجب بحث مشروعية إتاحة هذه البيانات ابتداءً.", en: "Compliance must be checked before uploading sensitive client or witness data." } },
+      { title: { ar: "الاحتفاظ والوصول", en: "Retention & Access" }, desc: { ar: "ما مدة الاحتفاظ بالبيانات؟ ومن يستطيع الوصول إليها؟", en: "How long are prompts stored, and who can access them?" }, detail: { ar: "يجب التحقق من سياسات الاحتفاظ بالبيانات وإمكانية اطلاع الغير عليها أو إعادة استخدامها في تدريب نماذج عامة بما يخل بالسرية المهنية.", en: "Model-training reuse and third-party access threaten professional secrecy." } },
+      { title: { ar: "نطاق المعالجة والعقد", en: "Processing Scope & Contracts" }, desc: { ar: "أين تتم المعالجة؟ وما الذي ينظمه العقد مع مقدم الخدمة؟", en: "Where are servers located and what contractual safeguards apply?" }, detail: { ar: "العبرة بطبيعة المعالجة ونطاقها وضماناتها التعاقدية ومكان الخوادم، ومدى اتساقها مع التزامات السرية التي يخضع لها المحامي أو القاضي.", en: "Contractual terms and data residency govern confidentiality compliance." } },
+      { title: { ar: "الإطار التشريعي (قانون 151 لسنة 2020)", en: "Statutory Framework (Law No. 151/2020)" }, desc: { ar: "بحث قانون حماية البيانات الشخصية ونطاق تطبيقه واستثناءاته.", en: "Analyzing Egypt's Personal Data Protection Law and its exemptions." }, detail: { ar: "يلزم بحث قانون حماية البيانات الشخصية المصري رقم 151 لسنة 2020 [13] مع مراعاة نطاق تطبيقه والاستثناءات الواردة عليه وقواعد السرية المهنية والإجرائية؛ ولا يكفي وصف النظام بأنه محلي أو أجنبي للحكم على مشروعيته.", en: "Law No. 151/2020 [13] must be assessed alongside statutory exemptions and procedural secrecy." } }
+    ];
+
+    const CONTESTATION_STEPS = [
+      { num: "01", title: { ar: "إثبات الخطأ", en: "1. Prove the Error" }, desc: { ar: "مقارنة المعلومة بالمصدر وتحديد حقيقة الاختلاف وطبيعته.", en: "Compare output against primary record to establish divergence." }, detail: { ar: "الخطوة الأولى هي الرجوع إلى الأوراق الأصلية ومقارنة المعلومة الواردة في الملخص أو الحكم بمصدرها الأصلي لإثبات الاختلاف وطبيعته.", en: "Ground-truth comparison against the original case file." } },
+      { num: "02", title: { ar: "إثبات انتقال الخطأ وأثره", en: "2. Trace Impact" }, desc: { ar: "هل بقي في مسودة أم انتقل إلى تقرير أو إجراء أو حكم؟", en: "Did it remain an internal draft or enter a ruling/report?" }, detail: { ar: "الخطأ التقني الذي لم يُعتمد وبقي في مسودة داخلية يختلف أثره عن الخطأ الذي انتقل إلى تقرير خبير أو قرار اتهام أو أسباب حكم قضائي.", en: "Legal consequence attaches when the error enters official reasoning." } },
+      { num: "03", title: { ar: "التكييف القانوني للعيب", en: "3. Legal Qualification" }, desc: { ar: "تحديد وجه المنازعة الملائم وشروطه وطريق إثارته.", en: "Classify the defect under established appellate grounds." }, detail: { ar: "إذا كفانا الرجوع إلى الأوراق لإثبات مخالفة الحكم لمؤدى الدليل، فلا نُقحم أنفسنا في إثبات مسائل تقنية لا يتوقف عليها وجه المنازعة؛ وإنما نكيّف العيب القانوني وفق وجوه الطعن المقررة.", en: "Do not litigate technical internals when the paper record alone proves the legal defect." } }
+    ];
+
+    const CONTESTATION_GROUNDS = [
+      { title: { ar: "إسناد قول على خلاف التحقيق", en: "Misattribution of Testimony" }, desc: { ar: "الخطأ في الإسناد ومدى تأثيره.", en: "Error in attribution affecting reasoning." }, detail: { ar: "يُثار كخطأ في الإسناد متى نسب الحكم إلى الدليل ما لا أصل له في التحقيقات وأثر ذلك في استدلاله (على غرار الطعن 4706 لسنة 69 ق).", en: "Raised as misattribution when a ruling relies on ungrounded testimony (Appeal 4706/69 JY)." } },
+      { title: { ar: "الخلط بين مستندين", en: "Document Conflation" }, desc: { ar: "مخالفة الثابت بالأوراق.", en: "Contradiction of the written record." }, detail: { ar: "يُثار كمخالفة للثابت بالأوراق وقصور في التسبيب إذا أدى الخلط إلى إغفال بحث مستند مستقل (على غرار الطعن 1995 لسنة 64 ق).", en: "Raised as contradiction of the record when separate documents are merged (Appeal 1995/64 JY)." } },
+      { title: { ar: "استنتاج لا تؤدي إليه مقدماته", en: "Defective Inference" }, desc: { ar: "فساد الاستدلال بحسب الظروف.", en: "Unsound reasoning under the circumstances." }, detail: { ar: "إذا بنى المخرج أو التقرير نتيجة لا تتفق منطقيًا مع المقدمات المثبتة في المصدر، يُكيف ذلك كفساد في الاستدلال وفق ظروف الدعوى.", en: "Occurs when conclusions do not logically follow from stated premises." } },
+      { title: { ar: "إغفال دفاع جوهري انتقل أثره", en: "Omission of Core Defense" }, desc: { ar: "القصور أو الإخلال بحق الدفاع وفق شروطهما.", en: "Deficiency in reasoning or breach of defense rights." }, detail: { ar: "إذا أدى إغفال النظام لمعلومة جوهرية إلى عدم تناول المحكمة لدفاع جوهري من شأنه تغيير وجه الرأي في الدعوى، تحقق القصور أو الإخلال بحق الدفاع.", en: "Applies when AI omission causes a dispositive defense to go unaddressed." } },
+      { title: { ar: "تغيير المخرج بعد صدوره", en: "Post-Generation Tampering" }, desc: { ar: "تحقيق النسبة والسلامة وإجراءات المنازعة الملائمة.", en: "Challenging origin and electronic integrity." }, detail: { ar: "هنا يتجه النزاع إلى سلامة المحرر الإلكتروني ذاته ونسبته، وتبرز الحاجة للخبرة التقنية وإجراءات الطعن الملائمة.", en: "Requires forensic verification of system logs and record integrity." } },
+      { title: { ar: "الخبرة التقنية ومخالفة المواصفات", en: "Technical Expert & Specifications" }, desc: { ar: "الإخلال العقدي ومتى نلجأ للخبير الفني؟", en: "Contractual breach and scope of expert inquiry." }, detail: { ar: "نلجأ إلى الخبير التقني عندما يتوقف الفهم أو الإثبات على أمر فني (تحديد نسخة النظام، المدخلات، السجلات، موضع الخلل، وإمكان إعادة إنتاجه). فالخبير يوضح المسألة الفنية، أما التكييف القانوني وأثره فيظلان من عمل رجل القانون.", en: "Technical experts clarify system versions, logs, and reproducibility; legal qualification remains solely with the jurist." } }
+    ];
+
+    const GOVERNANCE_PRINCIPLES = [
+      { title: { ar: "عدم نقل التزامات القاضي للمطور", en: "No Transfer of Judicial Duties to Developers" }, desc: { ar: "الاستفادة من الغايات القانونية في ضمانات فنية وتنظيمية وتعاقدية.", en: "Translate judicial goals into technical and contractual safeguards." }, detail: { ar: "أحكام محكمة النقض تخاطب القاضي في تسبيب حكمه ولا تخاطب مطور البرمجيات. لكننا نستفيد من غاياتها في بناء ضمانات فنية وتنظيمية وتعاقدية عبر الحوكمة.", en: "Cassation rulings address judges, not engineers—yet their goals inform system governance." } },
+      { title: { ar: "الطبيعة الاحتمالية لا تنفي المسؤولية", en: "Probabilistic Nature Does Not Negate Liability" }, desc: { ar: "توقع الخطأ أدعى لاتخاذ الاحتياطات المناسبة لمواجهته.", en: "Foreseeable errors heighten the duty of reasonable care." }, detail: { ar: "وقوع الخطأ لا يكفي بذاته لإثبات تقصير المطور، كما أن كون النموذج احتماليًا بطبيعته لا يكفي لنفي التقصير. بل يُبحث التزام المطور في ضوء القوة الملزمة للعقد (م147 مدني)، وحسن النية (م148)، ومعيار عناية الشخص العادي (م211) [14].", en: "Assessed under Egyptian Civil Code Arts. 147 (binding contract), 148 (good faith), and 211 (reasonable person care) [14]." } },
+      { title: { ar: "الفرق بين الصعوبة والاستحالة (م132 مدني)", en: "Difficulty vs. Impossibility (Art. 132 Civil Code)" }, desc: { ar: "التمييز بين عصمة النموذج وضمان وظائف النظام القابلة للاختبار.", en: "Distinguishing model infallibility from testable system controls." }, detail: { ar: "المادة 132 مدني [15] تتناول استحالة محل الالتزام في ذاته، ويجب ألا نسارع لاعتبار ما يصعب تقنيًا مستحيلًا. فالنموذج ليس هو النظام بأكمله؛ قد لا أشترط عصمة النموذج من كل خطأ، لكنني أستطيع اشتراط فتح المستند الأصلي ومنع الاعتماد قبل المراجعة البشرية والاحتفاظ بالسجلات.", en: "Art. 132 Civil Code [15] addresses inherent impossibility; testable system safeguards (audit logs, pinpoint links, human sign-off) are fully achievable." } },
+      { title: { ar: "التكامل مع NIST AI RMF 1.0 (2023)", en: "Alignment with NIST AI RMF 1.0 (2023)" }, desc: { ar: "إطار طوعي لإدارة مخاطر الذكاء الاصطناعي طوال دورة حياة النظام.", en: "Voluntary lifecycle risk management framework." }, detail: { ar: "لسنا مضطرين لانتظار تشريع خاص بكل جزئية هندسية؛ يمكن الاستفادة من الأدوات القانونية القائمة والأطر الدولية مثل إطار NIST AI Risk Management Framework (2023) [16] في العقود والسياسات المؤسسية.", en: "NIST AI RMF 1.0 (2023) [16] provides structured governance usable immediately in contracts and institutional policies." } }
+    ];
+
+    const DESIGN_GUARANTEES = [
+      { num: "01", title: { ar: "إسناد الأقوال لأصحابها ومصادرها", en: "Speaker & Source Attribution" }, detail: { ar: "ربط المعلومات بأصحابها ومصادرها، واختبار الأقوال المتعارضة لضمان عدم نسبة قول شاهد لآخر.", en: "Bind statements to exact speakers and test conflicting testimonies." } },
+      { num: "02", title: { ar: "معرف مستقل ومنع خلط المستندات", en: "Unique Document IDs" }, detail: { ar: "تخصيص معرف مستقل لكل مستند واختبار المستندات المتشابهة لمنع الدمج الخاطئ بين العقود والمحاضر.", en: "Assign unique identifiers per file to prevent cross-document merging." } },
+      { num: "03", title: { ar: "اختبار النفي والاستثناء والزمن واليقين", en: "Negation, Time & Certainty Tests" }, detail: { ar: "فحص الاتساق مع الأصل، واختبار حفظ أدوات النفي والاستثناء والمواعيد الزمنية ودرجات اليقين.", en: "Automated regression checks on negation, deadlines, and modality." } },
+      { num: "04", title: { ar: "تقييم التغطية وفق الغرض القانوني", en: "Legal-Purpose Coverage" }, detail: { ar: "تقييم التغطية وفق الغرض القانوني من التلخيص ومراجعة أمثلة يصنفها متخصصون في القانون.", en: "Evaluate completeness against legal benchmarks curated by jurists." } },
+      { num: "05", title: { ar: "إحالات قابلة للفتح والتحقق المباشر", en: "Clickable Pinpoint Citations" }, detail: { ar: "إتاحة إحالات تفاعلية تفتح المستند والمقطع الأصلي فورًا للتحقق من الدلالة.", en: "Interactive source links opening the exact page and paragraph." } },
+      { num: "06", title: { ar: "سجلات تشغيل وضوابط وصول", en: "Audit Logs & Access Controls" }, detail: { ar: "الاحتفاظ بسجلات التشغيل (Audit Logs) وضوابط السلامة والوصول المشروع في الحدود القانونية.", en: "Immutable audit trails and role-based access enforcement." } },
+      { num: "07", title: { ar: "عدم تجاوز دور المساعد", en: "Mandatory Human Sign-Off" }, detail: { ar: "وضع إجراءات اعتماد بشري إلزامية في سير العمل واختبار عدم إمكانية تجاوزها.", en: "Enforce human-in-the-loop approval before any legal reliance." } },
+      { num: "08", title: { ar: "الوقاية من تراجع الأداء", en: "Regression Testing on Updates" }, detail: { ar: "إعادة الاختبار بعد كل تحديث للنظام أو النموذج ومقارنة النتائج لضمان عدم تراجع الدقة القانونية.", en: "Re-benchmark legal accuracy after every model or prompt update." } }
+    ];
+
+    const DISCUSSION_CARDS = [
+      {
+        badge: { ar: "السند التشريعي والقضائي", en: "Statutory & Cassation Basis" },
+        title: { ar: "المادة 310 إجراءات جنائية (150/1950 و174/2025) وأحكام النقض", en: "Art. 310 Criminal Procedure (150/1950 & 174/2025)" },
+        desc: { ar: "الملخص وسيلة مساعدة للوصول إلى الدليل وتنظيمه، وليس هو الدليل ذاته.", en: "Summaries organize access to evidence—they never replace the evidence." },
+        detail: { ar: "تقضي المادة 310 من قانون الإجراءات الجنائية (سواء في القانون 150 لسنة 1950 أو القانون الجديد 174 لسنة 2025 الساري من أول أكتوبر 2026) بوجوب اشتمال الحكم على أسبابه وبيان الواقعة المستوجبة للعقوبة. كما أرست محكمة النقض في الطعون 1313/44ق و12884/59ق عدم كفاية الإشارة المجردة للدليل دون بيان مؤداه، وفي الطعن 4272/64ق وجوب أن يكون للدليل مأخذ صحيح من الأوراق. ومن ثم نؤصل «مبدأ أصالة مصدر الوقائع وعدم إحلال الملخص محل الدليل».", en: "Both Law 150/1950 and Law 174/2025 (effective Oct 2026) require reasoned judgments grounded in primary evidence, reinforced by Cassation Appeals 1313/44, 12884/59, and 4272/64." }
+      },
+      {
+        badge: { ar: "حدود المراجعة والعائد على الاستثمار", en: "Review Limits & ROI" },
+        title: { ar: "معضلة إعادة القراءة والعائد الحقيقي على الاستثمار (ROI)", en: "The Re-Reading Paradox & Real ROI" },
+        desc: { ar: "إعادة قراءة كل صفحة كأن الملخص لم يكن تهدم الغرض منه؛ والثقة الجزئية تتأسس على الاختبار والإحالة.", en: "Blind re-reading destroys ROI; calibrated trust rests on testing and attribution." },
+        detail: { ar: "لو استغرق نظام دقائق في تلخيص آلاف الصفحات ثم استغرقت المراجعة البشرية 8 ساعات بينما كانت القضية تستغررق 6 ساعات تقليديًا، فهذا فرض غير مجدٍ اقتصاديًا. العائد الحقيقي يوازن بين وقت المراجعة واحتمالات الخطأ وتكلفة التصحيح والمنازعات. لذا نؤسس مبدأ: الثقة الجزئية في الملخص تأتي بعد الاطمئنان إلى النظام ومع توافر ضمانات الإحالة إلى الأصل.", en: "If verifying an AI summary takes 8 hours compared to 6 hours of traditional review, the deployment fails economically. True ROI depends on verified reliability plus pinpoint citations." }
+      },
+      {
+        badge: { ar: "التحقق مما لم يرد في الملخص", en: "Detecting Material Omission" },
+        title: { ar: "كيف نكتشف الحذف الجوهري؟ (Labeled Data & Active Learning)", en: "Catching Silent Omissions (Labeled Data & Active Learning)" },
+        desc: { ar: "المعيار ليس أهمية العبارة لغويًا، بل أهميتها بالنسبة إلى المسألة القانونية محل البحث.", en: "Importance is legal, not linguistic." },
+        detail: { ar: "التكامل بين أهل الخبرة التقنية ورجال القانون يتحقق عبر ثلاثة مسارات: (1) تدريب النماذج على بيانات موسومة قانونيًا (Supervised Learning) تقيس الجديد على مدخلات ومخرجات معروفة؛ (2) المراجعة البشرية التأسيسية والتعلُّم النشط داخل المؤسسات العدلية لبناء قاعدة بيانات مصححة تختصر الوقت لاحقًا؛ (3) تخصيص نموذج رقابي مستقل يراجع مخرجات نموذج التلخيص وينبه إلى السهو أو الحذف.", en: "Achieved via (1) legally labeled supervised datasets, (2) institutional active-learning feedback loops, and (3) an independent oversight model auditing omissions." }
+      },
+      {
+        badge: { ar: "سؤال مفتوح للبحث المستقبلي", en: "Open Research Question" },
+        title: { ar: "فقد الدليل الأصلي: هل يحل الملخص محله أم يفقد قيمته؟", en: "Lost Original Evidence: Substitute or Void?" },
+        desc: { ar: "مسألة مستقلة جديرة بالبحث في ضوء قواعد الإثبات وطبيعة المخرجات الآلية.", en: "An open doctrinal question when primary records are lost." },
+        detail: { ar: "الاحتمال الأول: هل يصبح الملخص دليلًا أصليًا يُحتج به ويحل محل الأصل إذا فُقد الدليل الأصلي وتعذّر الرجوع إليه، وهل يتطلب ذلك ضمانات وشروطًا معينة؟ الاحتمال الثاني: أم يظل الملخص أداة مساعدة لا تملك قيمة إثباتية مستقلة فتتأثر قيمته وتفقد حجيتها بفقد مصدره؟ مسألة مطروحة للباحثين في الدراسات القادمة.", en: "If original evidence is destroyed, can a logged AI summary gain secondary evidentiary weight under strict safeguards, or does it lose all probative value without its source?" }
+      }
+    ];
+
+    const CONCLUSION_ITEMS = [
+      { num: "01", title: { ar: "لا نحجم نمو التقنية خشية ضررها، ولا نغفل ضررها رجاء نفعه.", en: "Neither stifle innovation out of fear nor ignore risks for speed." }, detail: { ar: "إننا إذ ندعو إلى الوقاية من مخاطر الذكاء الاصطناعي، لا ندعو إلى الحيلولة دون نمائه، وإذ ندعو إلى الانتفاع به، لا ندعو إلى إغفال ما قد ينشأ عنه من أضرار.", en: "Balanced governance protects rights while enabling responsible legal innovation." } },
+      { num: "02", title: { ar: "الملخص وسيلة للوصول إلى الدليل وتنظيمه، وليس بديلًا عن المصدر الأصلي.", en: "Summaries guide access to evidence; they never replace originals." }, detail: { ar: "يظل الأصل هو المرجع الإثباتي الأعلى، والملخص مجرد أداة مساعدة تيسر الوصول إلى الأوراق دون أن تحجبها.", en: "Primary records remain the supreme evidentiary authority." } },
+      { num: "03", title: { ar: "نستعين بالتقنية بالقدر الذي يعيننا على إعمال القانون، دون التخلي عن التقدير القانوني.", en: "Use technology to serve law without surrendering legal judgment." }, detail: { ar: "فإن كفانا علمنا بالقانون لم نقحم التقنية فيما لا يستدعيها، وإن لم يكفِ استعنا من علم التقنية بما يعيننا على حسن إعمال القانون.", en: "Jurists leverage technical literacy strictly in service of sound legal reasoning." } },
+      { num: "04", title: { ar: "العدالة الناجزة لا تكون السرعة فيها على حساب الصحة، ولا الآلة على حساب الإنسان.", en: "Prompt justice never trades accuracy for speed or humanity for machines." }, detail: { ar: "نسعى إلى علمٍ يُنتفع به، وقانونٍ تُصان به الحقوق، وعدالةٍ تجمع بين كفاءة الأداة وأمانة الإنسان.", en: "True justice unites technological efficiency with human accountability." } }
+    ];
+
+    const REFERENCES_DATA = [
+      { cat: "judicial", num: "[1]", text: { ar: "الواقع المصري المعلن — تقارير صحفية عن أدوات النيابة العامة، نوفمبر 2026 (الأهرام / الشروق).", en: "Egyptian Public Prosecution AI Tools Announcement, Nov 2026 (Al-Ahram / Shorouk)." }, url: "https://gate.ahram.org.eg/News/5984652.aspx" },
+      { cat: "judicial", num: "[2]", text: { ar: "الطعن الجنائي 4706 لسنة 69 ق، جلسة 27 يناير 2003 — الخطأ في الإسناد.", en: "Criminal Appeal 4706/69 JY (27 Jan 2003) — Misattribution." }, url: "https://lawhub.info/eg-j/?p=47378" },
+      { cat: "judicial", num: "[3]", text: { ar: "الطعن المدني 1995 لسنة 64 ق، جلسة 23 ديسمبر 2003 — مخالفة الثابت بالأوراق.", en: "Civil Appeal 1995/64 JY (23 Dec 2003) — Record Conflation." }, url: "https://lawhub.info/eg-j/?p=47314" },
+      { cat: "judicial", num: "[4]", text: { ar: "الطعن 4738 لسنة 58 ق، جلسة 15 مايو 1990 — الخطأ المؤثر وغير المؤثر.", en: "Appeal 4738/58 JY (15 May 1990) — Material vs. Non-Material Error." }, url: "https://lawhub.info/eg-j/?p=12643" },
+      { cat: "judicial", num: "[5]", text: { ar: "الطعن 11279 لسنة 64 ق، جلسة 15 مايو 1996 — سلطة محكمة الموضوع في تقدير أقوال الشهود.", en: "Appeal 11279/64 JY (15 May 1996) — Judicial Discretion." }, url: "https://lawhub.info/eg-j/?p=24402" },
+      { cat: "tech", num: "[6, 11]", text: { ar: "Kryscinski et al. (2020). Evaluating the Factual Consistency of Abstractive Text Summarization. EMNLP (FactCC).", en: "Kryscinski et al. (2020). Evaluating the Factual Consistency of Abstractive Text Summarization (FactCC)." }, url: "https://aclanthology.org/2020.emnlp-main.750.pdf" },
+      { cat: "tech", num: "[7]", text: { ar: "Maynez et al. (2020). On Faithfulness and Factuality in Abstractive Summarization. ACL.", en: "Maynez et al. (2020). On Faithfulness and Factuality in Abstractive Summarization. ACL." }, url: "https://aclanthology.org/2020.acl-main.173.pdf" },
+      { cat: "tech", num: "[8]", text: { ar: "Pagnoni et al. (2021). Understanding Factuality in Abstractive Summarization with FRANK. NAACL.", en: "Pagnoni et al. (2021). Understanding Factuality in Abstractive Summarization with FRANK. NAACL." }, url: "https://aclanthology.org/2021.naacl-main.383.pdf" },
+      { cat: "tech", num: "[9]", text: { ar: "Lin, C.-Y. (2004). ROUGE: A Package for Automatic Evaluation of Summaries.", en: "Lin, C.-Y. (2004). ROUGE: A Package for Automatic Evaluation of Summaries." }, url: "https://aclanthology.org/W04-1013.pdf" },
+      { cat: "tech", num: "[10]", text: { ar: "CaseSumm (2025). Findings of NAACL — تلخيص أحكام المحكمة العليا الأمريكية.", en: "CaseSumm (2025). Findings of NAACL — US Supreme Court Summarization." }, url: "https://aclanthology.org/2025.findings-naacl.102.pdf" },
+      { cat: "legislation", num: "[12]", text: { ar: "قانون التوقيع الإلكتروني رقم 15 لسنة 2004، المواد 14 و15 و18.", en: "Egyptian E-Signature Law No. 15/2004, Arts. 14, 15, 18." }, url: "https://itida.gov.eg/English/Documents/1.pdf" },
+      { cat: "legislation", num: "[13]", text: { ar: "قانون حماية البيانات الشخصية رقم 151 لسنة 2020 — نطاق التطبيق والمعالجة والاستثناءات.", en: "Egyptian Personal Data Protection Law No. 151/2020." }, url: "https://escc.gov.eg/assets/docs/law-151-2020.pdf" },
+      { cat: "legislation", num: "[14, 15]", text: { ar: "القانون المدني المصري رقم 131 لسنة 1948، المواد 132 و147 و148 و211.", en: "Egyptian Civil Code No. 131/1948, Arts. 132, 147, 148, 211." }, url: "https://www.eta.gov.eg/sites/default/files/2024-10/law-131-1948.pdf" },
+      { cat: "tech", num: "[16]", text: { ar: "NIST (2023). Artificial Intelligence Risk Management Framework (AI RMF 1.0).", en: "NIST (2023). Artificial Intelligence Risk Management Framework (AI RMF 1.0)." }, url: "https://doi.org/10.6028/NIST.AI.100-1" }
+    ];
+
+    const DYNAMIC_MODAL_STORE = {};
+
+    function t(obj) {
+      if (typeof obj === 'string') return obj;
+      return obj[currentLang] || obj.ar || '';
+    }
+
+    function registerDynamicPoint(id, kicker, title, ref, detailObj) {
+      DYNAMIC_MODAL_STORE[id] = { kicker, title, ref, paragraphs: { ar: [detailObj.ar], en: [detailObj.en] } };
+    }
+
+    function pushNavState(stateObj, hashStr) {
+      try {
+        history.pushState(stateObj, '', hashStr);
+      } catch (e) {
+        try { history.pushState(stateObj, ''); } catch (_) {}
+      }
+    }
+
+    function replaceNavState(stateObj, hashStr) {
+      try {
+        history.replaceState(stateObj, '', hashStr);
+      } catch (e) {
+        try { history.replaceState(stateObj, ''); } catch (_) {}
+      }
+    }
+
+    function openDetailModal(id, pushHistory = true) {
+      const data = DETAIL_DATA[id] || DYNAMIC_MODAL_STORE[id];
+      if (!data) return;
+      currentModalId = id;
+      document.getElementById('modalKicker').textContent = t(data.kicker);
+      document.getElementById('modalTitle').textContent = t(data.title);
+      document.getElementById('modalRef').textContent = t(data.ref);
+      const paras = data.paragraphs[currentLang] || data.paragraphs.ar || [];
+      document.getElementById('modalBody').innerHTML = paras.map(p => `<p>${p}</p>`).join('');
+      const modal = document.getElementById('detailModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (pushHistory) {
+        pushNavState({ pageId: currentPage, modalId: id }, '#' + currentPage);
+      }
+    }
+
+    function closeDetailModal(fromPopState = false) {
+      const wasOpen = currentModalId !== null;
+      currentModalId = null;
+      const modal = document.getElementById('detailModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      if (!fromPopState && wasOpen && history.state && history.state.modalId) {
+        try { history.back(); } catch (_) {}
+      }
+    }
+
+    function goToPage(pageId, pushHistory = true) {
+      if (!PAGES.includes(pageId)) return;
+      if (currentModalId !== null) {
+        currentModalId = null;
+        const modal = document.getElementById('detailModal');
+        if (modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+      }
+      const prevPage = currentPage;
+      currentPage = pageId;
+      if (pushHistory && pageId !== prevPage) {
+        pushNavState({ pageId }, '#' + pageId);
+      }
+      const mainEl = document.querySelector('main');
+      if (mainEl) mainEl.style.opacity = '0';
+      document.querySelectorAll('.page-view').forEach(el => {
+        el.classList.toggle('active', el.id === `page-${pageId}`);
+      });
+      document.querySelectorAll('.nav-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.nav === pageId);
+      });
+      const idx = PAGES.indexOf(pageId);
+      const pct = ((idx + 1) / PAGES.length) * 100;
+      document.getElementById('pageProgressBar').style.width = `${pct}%`;
+      document.getElementById('pageIndicatorText').textContent = currentLang === 'ar'
+        ? `صفحة ${idx + 1} من ${PAGES.length}`
+        : `Page ${idx + 1} of ${PAGES.length}`;
+      document.getElementById('prevPageBtn').disabled = (idx === 0);
+      document.getElementById('nextPageBtn').disabled = (idx === PAGES.length - 1);
+      // Place viewport at top of new page instantly while hidden, then reveal calmly
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      if (typeof closeHeaderBar === 'function') closeHeaderBar();
+      requestAnimationFrame(() => {
+        if (mainEl) {
+          mainEl.style.transition = 'opacity 0.24s ease';
+          mainEl.style.opacity = '1';
+        }
+      });
+    }
+
+    function stepPage(delta) {
+      const idx = PAGES.indexOf(currentPage);
+      const next = idx + delta;
+      if (next >= 0 && next < PAGES.length) {
+        goToPage(PAGES[next]);
+      }
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem('aya_theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    }
+
+    function findViewportAnchor() {
+      const activePage = document.querySelector('.page-view.active');
+      if (!activePage) return null;
+      const candidates = activePage.querySelectorAll('h1, h2, h3, h4, p, blockquote, #khibraList > div, .point-card');
+      let best = null;
+      let bestDist = Infinity;
+      const targetLine = Math.min(140, window.innerHeight * 0.25);
+      for (const el of candidates) {
+        if (el.offsetParent === null) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.height === 0 || rect.bottom < 0 || rect.top > window.innerHeight) continue;
+        // Prefer elements whose top is near the upper reading zone
+        const dist = Math.abs(rect.top - targetLine);
+        if (dist < bestDist) {
+          bestDist = dist;
+          best = { el, top: rect.top };
+        }
+      }
+      return best;
+    }
+
+    function toggleLanguage() {
+      const savedY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+      const anchor = findViewportAnchor();
+      const modalContent = document.querySelector('#detailModal .overflow-y-auto');
+      const savedModalRatio = modalContent && modalContent.scrollHeight > modalContent.clientHeight
+        ? modalContent.scrollTop / (modalContent.scrollHeight - modalContent.clientHeight)
+        : 0;
+
+      currentLang = currentLang === 'ar' ? 'en' : 'ar';
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('langToggleLabel').textContent = currentLang === 'ar' ? 'EN' : 'AR';
+      const fLang = document.getElementById('floatingLangLabel');
+      if (fLang) fLang.textContent = currentLang === 'ar' ? 'EN' : 'AR';
+      const fIdx = document.getElementById('floatingIndexLabel');
+      if (fIdx) fIdx.textContent = currentLang === 'ar' ? 'الفهرس' : 'Index';
+
+      applyTranslations();
+      renderAllDynamicSections();
+      document.querySelectorAll('[data-active-key]').forEach(box => {
+        if (!box.classList.contains('hidden') && box.dataset.activeKey) {
+          const key = box.dataset.activeKey;
+          box.dataset.activeKey = '';
+          toggleInlineDetail(box.id, key);
+        }
+      });
+      if (lastQuizOption && !document.getElementById('quizFeedback').classList.contains('hidden')) {
+        answerQuiz(lastQuizOption);
+      }
+      if (currentModalId) {
+        openDetailModal(currentModalId, false);
+      }
+
+      const restoreScroll = () => {
+        if (anchor && anchor.el && anchor.el.offsetParent !== null) {
+          const curY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+          const delta = anchor.el.getBoundingClientRect().top - anchor.top;
+          window.scrollTo({ top: Math.max(0, curY + delta), behavior: 'instant' });
+        } else {
+          window.scrollTo({ top: savedY, behavior: 'instant' });
+        }
+        if (modalContent && currentModalId && modalContent.scrollHeight > modalContent.clientHeight) {
+          modalContent.scrollTop = savedModalRatio * (modalContent.scrollHeight - modalContent.clientHeight);
+        }
+      };
+
+      restoreScroll();
+      requestAnimationFrame(restoreScroll);
+      setTimeout(restoreScroll, 50);
+    }
+
+    function applyTranslations() {
+      const dict = I18N[currentLang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.getElementById('searchInput').placeholder = dict.searchPlaceholder;
+      if (dict.pageTitle) document.title = dict.pageTitle;
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc && dict.pageDesc) metaDesc.setAttribute('content', dict.pageDesc);
+    }
+
+    function toggleCardDetail(cardId) {
+      const panel = document.getElementById(`detail-panel-${cardId}`);
+      const label = document.getElementById(`detail-cta-${cardId}`);
+      if (!panel) return;
+      const isHidden = panel.classList.contains('hidden');
+      panel.classList.toggle('hidden');
+      if (label) {
+        label.textContent = isHidden
+          ? (currentLang === 'ar' ? 'إخفاء التفصيل' : 'Hide Details')
+          : I18N[currentLang].detailCta;
+      }
+    }
+
+    function toggleInlineDetail(containerId, detailKey, btnEl) {
+      const box = document.getElementById(containerId);
+      const data = DETAIL_DATA[detailKey];
+      if (!box || !data) return;
+      const alreadySame = !box.classList.contains('hidden') && box.dataset.activeKey === detailKey;
+      if (alreadySame) {
+        box.classList.add('hidden');
+        box.dataset.activeKey = '';
+        return;
+      }
+      const paras = data.paragraphs[currentLang] || data.paragraphs.ar || [];
+      box.innerHTML = `
+        <div class="flex items-center justify-between gap-2 border-b border-gold/20 pb-2">
+          <strong class="font-editorial text-base sm:text-lg text-gold-dark dark:text-gold">${t(data.title)}</strong>
+          <button type="button" onclick="document.getElementById('${containerId}').classList.add('hidden')" class="text-xs font-bold text-[var(--text-muted)] hover:text-gold">${currentLang === 'ar' ? 'إخفاء' : 'Hide'}</button>
+        </div>
+        ${paras.map(p => `<p>${p}</p>`).join('')}
+      `;
+      box.dataset.activeKey = detailKey;
+      box.classList.remove('hidden');
+    }
+
+    function renderCardGrid(containerId, items, prefix, mapper) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      container.innerHTML = items.map((item, idx) => {
+        const id = `${prefix}-${idx}`;
+        registerDynamicPoint(
+          id,
+          { ar: item.badge?.ar || item.num || "التفصيل", en: item.badge?.en || item.num || "Details" },
+          item.title || item.label || item.type,
+          { ar: "التفصيل", en: "Details" },
+          item.detail
+        );
+        const cardHtml = mapper(item, id);
+        // Inject inline expandable detail block right inside the card (as its continuation!)
+        const detailBlock = `
+          <div id="detail-panel-${id}" class="hidden mt-3 pt-3 border-t border-gold/25 text-xs sm:text-sm leading-relaxed text-[var(--text-main)] space-y-2">
+            <p>${t(item.detail)}</p>
+          </div>
+        `;
+        return cardHtml
+          .replace(`onclick="openDetailModal('${id}')"`, `onclick="toggleCardDetail('${id}')"`)
+          .replace(`<span class="text-xs font-bold text-gold-dark dark:text-gold inline-flex items-center gap-1">${I18N[currentLang].detailCta}`, `${detailBlock}<span class="text-xs font-bold text-gold-dark dark:text-gold inline-flex items-center gap-1"><span id="detail-cta-${id}">${I18N[currentLang].detailCta}</span>`)
+          .replace(`${I18N[currentLang].detailCta} <i data-lucide="chevron-left"`, `<i data-lucide="chevron-down"`);
+      }).join('');
+    }
+
+    
+    const KHIBRA_ITEMS = [
+      {
+        tag: { ar: 'الخبرة القانونية العملية', en: 'Legal Practice Background' },
+        title: { ar: 'مكتب زهدي للمحاماة (Zohdy Law Firm) — محامية (Junior Associate)', en: 'Zohdy Law Firm — Junior Associate' },
+        desc: {
+          ar: 'إعداد الأبحاث القانونية في مجالات الضرائب والملكية الفكرية والتحكيم، ومراجعة الامتثال لقوانين الشركات والعمل وسوق المال والإجراءات المدنية، وصياغة قرارات الجمعيات العامة والعقود التجارية وعقود نقل التكنولوجيا والوساطة، ومتابعة إجراءات الهيئة العامة للاستثمار (GAFI).',
+          en: 'Conducted legal research across taxation, intellectual property, and arbitration; reviewed corporate, labor, capital market, IP, arbitration, and civil procedure compliance; drafted general assembly resolutions alongside commercial, service, tech-transfer, and brokerage contracts; and handled GAFI filings.'
+        }
+      },
+      {
+        title: { ar: 'مكتب ناصر هاشم وشركاه (Nasser Hashem & Partners) — محامية (Junior Associate)', en: 'Nasser Hashem & Partners — Junior Associate' },
+        desc: {
+          ar: 'صياغة المذكرات القانونية، وإجراء الأبحاث القانونية المتخصصة، وإعداد ومراجعة ملفات القضايا.',
+          en: 'Drafted legal memoranda, conducted specialized legal research, and prepared and reviewed case files.'
+        }
+      },
+      {
+        title: { ar: 'مكتب شحاتة وشركاه (Shehata & Partners) ومكتب بيكر مكنزي القاهرة (Baker McKenzie – حلمي وحمزة وشركاه) — تدريب قانوني', en: 'Shehata & Partners & Baker McKenzie Cairo (Helmy, Hamza & Partners) — Legal Internships' },
+        desc: {
+          ar: 'التدريب العملي في مكاتب محاماة دولية ومحلية رائدة على التحليل التنظيمي، وصياغة العقود، وإعداد المذكرات القانونية.',
+          en: 'Completed practical legal training at leading international and domestic law firms in regulatory analysis, contract drafting, and legal memoranda.'
+        }
+      },
+      {
+        tag: { ar: 'التأهيل الأكاديمي والمنح الدراسية', en: 'Academic Qualifications & Scholarships' },
+        title: { ar: 'ماجستير القانون العام والخاص وليسانس الحقوق (الشعبة الإنجليزية) — جامعة عين شمس', en: 'LL.M. in Public & Private Law & LL.B. (English Section) — Ain Shams University' },
+        desc: {
+          ar: 'حاصلة على درجة الماجستير في القانون العام والخاص (2023–2025)، وليسانس الحقوق – الشعبة الإنجليزية بتقدير ممتاز مع مرتبة الشرف (الرابعة على الدفعة).',
+          en: 'Holds an LL.M. in Public & Private Law (2023–2025) and an LL.B. (English Section) with Excellent with Honors, ranking 4th in her graduating class.'
+        }
+      },
+      {
+        title: { ar: 'منحة مبادرة الرواد الرقميون (Digilians Scholarship) — دبلوم الذكاء الاصطناعي التطبيقي', en: 'Digilians Initiative Scholarship — Applied AI Diploma' },
+        desc: {
+          ar: 'منحة دراسية مقدمة من وزارة الاتصالات وتكنولوجيا المعلومات بالتعاون مع الأكاديمية العسكرية المصرية، بتدريس وشهادة دبلوم من الكلية الفنية العسكرية المصرية (بتقدير A في استخراج البيانات والتعلم العميق العملي ومشروع التخرج). امتدت المنحة لمدة 12 شهرًا: 9 أشهر داخل الأكاديمية للتعليم والتطبيق المكثف (من ديسمبر 2025 حتى سبتمبر 2026)، أعقبها 3 أشهر تدريبًا عمليًا خارج الأكاديمية في أكاديمية السادات للعلوم الإدارية (من سبتمبر حتى ديسمبر 2026).',
+          en: 'A scholarship offered by the Ministry of Communications and Information Technology (MCIT) in collaboration with the Egyptian Military Academy, with instruction and Applied AI Diploma certification from the Egyptian Military Technical College (A grade in Data Mining, Practical Deep Learning, and Graduation Project). The 12-month program spanned 9 months of intensive study and practice inside the Academy (December 2025 – September 2026), followed by 3 months of practical training at Sadat Academy for Management Sciences (September – December 2026).'
+        }
+      },
+      {
+        title: { ar: 'شهادة المنظمة العالمية للملكية الفكرية (WIPO – DL101AEG)', en: 'World Intellectual Property Organization Certificate (WIPO – DL101AEG)' },
+        desc: {
+          ar: 'اجتياز البرنامج المتخصص في الملكية الفكرية من المنظمة العالمية للملكية الفكرية (WIPO).',
+          en: 'Completed the specialized Intellectual Property program accredited by the World Intellectual Property Organization (WIPO).'
+        }
+      },
+      {
+        tag: { ar: 'حوكمة الذكاء الاصطناعي والامتثال بالتصميم', en: 'AI Governance & Compliance by Design' },
+        title: { ar: 'الحوكمة والامتثال بالتصميم — مشروع داخل الأكاديمية ضمن منحة الرواد الرقميون (بشهادة أساتذة الذكاء الاصطناعي)', en: 'AI Governance & Compliance by Design — Academy Project under the Digilians Scholarship (Attested by AI Professors)' },
+        desc: {
+          ar: 'خلال فترة الدراسة داخل الأكاديمية ضمن منحة الرواد الرقميون، تم تطبيق مبادئ الخصوصية بالتصميم (Privacy by Design) وتقليل البيانات (Data Minimization) والحد من التحيز التاريخي، وهي المنهجية التي أشاد بها د. محمد الحداد (أستاذ الهندسة والذكاء الاصطناعي بالكلية الفنية العسكرية وباحث منتسب بجامعة فيكتوريا – كندا) باعتبارها تحولًا مهمًا نحو هندسة ذكاء اصطناعي مسؤولة تدمج العدالة والخصوصية والامتثال القانوني في صميم التصميم منذ اليوم الأول، وليس كإجراء لاحق.',
+          en: 'During the Academy phase of the Digilians Scholarship, applied Privacy by Design, Data Minimization, and historical bias mitigation principles—recognized by Dr. Mohamed Elhaddad (Ph.D. Eng., MTC Cairo & Affiliated Researcher at University of Victoria, Canada) as an important shift toward responsible AI engineering where fairness, privacy, and legal compliance are integrated from day one rather than added afterward.'
+        }
+      },
+      {
+        title: { ar: 'قيادة منظومة ذكية لإدارة الشكاوى وجودة الخدمات — التدريب العملي في أكاديمية السادات للعلوم الإدارية (الرقابة البشرية الفاعلة)', en: 'Team Leader — Smart Complaint & Service Quality System — Practical Training at Sadat Academy for Management Sciences (Human-in-the-Loop Governance)' },
+        desc: {
+          ar: 'خلال فترة التدريب العملي في أكاديمية السادات للعلوم الإدارية، قيادة فريق بناء منظومة ذكية تحوّل الشكاوى غير المهيكلة إلى مسارات إدارية منظمة مع ضمان مبدأ الرقابة البشرية الفاعلة (Human-in-the-Loop) والحفاظ الكامل على سلطة متخذ القرار الإداري، مع تدقيق شامل للبيانات لضمان موثوقية التوجيه والتلخيص.',
+          en: 'During the practical training at Sadat Academy for Management Sciences, led an applied AI team transforming unstructured complaints into structured administrative workflows while preserving Human-in-the-Loop oversight and full human decision-making authority, backed by rigorous data auditing for reliable routing and summarization.'
+        }
+      },
+      {
+        title: { ar: 'مشروع التخرج EGTeraVolt (ضمن مبادرة الرواد الرقميون – Digilians)', en: 'EGTeraVolt Graduation Project (Digilians Initiative)' },
+        desc: {
+          ar: 'نظام ذكاء اصطناعي يتنبأ باستهلاك الكهرباء اعتمادًا على بيانات الطقس والاستهلاك التاريخي لتفادي المفاجآت (كالارتفاع أو الانخفاض المفاجئ في الاستهلاك) التي تؤثر على ميزانية شركة الكهرباء، مع تقديم توصيات ذكية تدعم القرار الإداري.',
+          en: 'An AI system forecasting electricity consumption using weather data and historical usage to prevent sudden spikes or drops that impact utility budgets, while delivering smart recommendations for decision-makers.'
+        }
+      },
+      {
+        tag: { ar: 'المنح الدولية والكتابات التحليلية', en: 'International Fellowships & Analytical Writings' },
+        title: { ar: 'التأهل للمرحلة الثانية في زمالة حوكمة الذكاء الاصطناعي (AI Governance Taskforce – Arcadia Impact)', en: 'Stage 2 Candidate — AI Governance Taskforce Fellowship (Arcadia Impact, Autumn 2026)' },
+        desc: {
+          ar: 'اجتياز المرحلة الأولى والترشح للمرحلة الثانية في برنامج بحثي دولي متخصص في حوكمة الذكاء الاصطناعي والسياسات التنظيمية، إلى جانب التقدم لزمالة القانون والذكاء الاصطناعي الأكاديمية (LawAI).',
+          en: 'Passed Stage 1 and advanced to Stage 2 of the international AI Governance Taskforce research fellowship, alongside applying for the Law & AI Academic Fellowship (LawAI).'
+        }
+      },
+      {
+        title: { ar: 'كتابات وتحليلات قانونية وتقنية متخصصة (على الحساب الشخصي في LinkedIn)', en: 'LegalTech & AI Governance Analytical Writings (Personal LinkedIn Account)' },
+        desc: {
+          ar: 'نشر مقالات وتحليلات تطبيقية على حسابها الشخصي في LinkedIn تربط الأطر التشريعية ومتطلبات الحوكمة الرقمية، من أبرزها تحليلات حول «الامتثال بالتصميم والتحيز التاريخي للبيانات»، و«مسؤولية شركات الذكاء الاصطناعي»، و«معضلة البيانات غير المتوازنة والاختيار العادل».',
+          en: 'Publishes analytical articles on her personal LinkedIn account connecting statutory frameworks with digital governance requirements, including pieces on Compliance by Design & Historical Data Bias, Corporate AI Liability, and Imbalanced Data & Fair Selection.'
+        }
+      }
+    ];
+
+    let isKhibraOpen = false;
+
+    function updateKhibraToggleUI() {
+      const btn = document.getElementById('khibraToggleBtn');
+      const label = document.getElementById('khibraToggleLabel');
+      const chev = document.getElementById('khibraChevron');
+      const panel = document.getElementById('khibraPanel');
+      if (!btn || !label || !panel) return;
+      btn.setAttribute('aria-expanded', String(isKhibraOpen));
+      panel.classList.toggle('hidden', !isKhibraOpen);
+      if (chev) chev.style.transform = isKhibraOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+      if (currentLang === 'ar') {
+        label.textContent = isKhibraOpen ? 'إخفاء تفاصيل خبرتي' : 'خبرتي وإنجازاتي المفصّلة';
+      } else {
+        label.textContent = isKhibraOpen ? 'Hide Detailed Experience' : 'My Detailed Experience & Achievements';
+      }
+    }
+
+    function toggleKhibra() {
+      isKhibraOpen = !isKhibraOpen;
+      updateKhibraToggleUI();
+    }
+
+    function renderKhibraList() {
+      const container = document.getElementById('khibraList');
+      if (!container) return;
+      container.innerHTML = KHIBRA_ITEMS.map((item, idx) => `
+        <div class="${idx === 0 ? 'pb-4' : idx === KHIBRA_ITEMS.length - 1 ? 'pt-4' : 'py-4'}">
+          ${item.tag ? `<span class="inline-block mb-2 px-2.5 py-0.5 rounded-full bg-gold/15 border border-gold/30 text-[11px] font-bold text-gold-dark dark:text-gold-light">${t(item.tag)}</span>` : ''}
+          <div class="flex items-start gap-2.5 text-base sm:text-lg font-extrabold text-black dark:text-white leading-snug">
+            <span class="text-gold-dark dark:text-gold mt-0.5 select-none">●</span>
+            <span>${t(item.title)}</span>
+          </div>
+          <p class="mt-1.5 ps-5 text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">${t(item.desc)}</p>
+        </div>
+      `).join('');
+      updateKhibraToggleUI();
+    }
+
+    function renderAllDynamicSections() {
+      renderKhibraList();
+      const cta = I18N[currentLang].detailCta;
+
+      renderCardGrid('axis1PointsGrid', AXIS1_POINTS, 'a1', (pt, id) => `
+        <button type="button" onclick="openDetailModal('${id}')" class="point-card rounded-2xl p-5 text-start flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <span class="font-latin text-xs font-bold text-gold-dark dark:text-gold">${pt.num}</span>
+            <p class="text-sm font-bold leading-relaxed">${t(pt.title)}</p>
+          </div>
+          <span class="text-xs font-bold text-gold-dark dark:text-gold inline-flex items-center gap-1">${cta} <i data-lucide="chevron-left" class="w-3.5 h-3.5 rtl:rotate-0 ltr:rotate-180"></i></span>
+        </button>
+      `);
+
+      renderCardGrid('realityStagesGrid', REALITY_STAGES, 'rs', (st, id) => `
+        <button type="button" onclick="openDetailModal('${id}')" class="point-card rounded-2xl p-5 text-start flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <span class="font-latin text-xs font-bold text-gold-dark dark:text-gold">${st.num}</span>
+            <h4 class="font-editorial text-xl font-bold">${t(st.title)}</h4>
+            <p class="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">${t(st.desc)}</p>
+          </div>
+          <span class="text-xs font-bold text-gold-dark dark:text-gold inline-flex items-center gap-1">${cta} <i data-lucide="chevron-left" class="w-3.5 h-3.5 rtl:rotate-0 ltr:rotate-180"></i></span>
+        </button>
+      `);
+
+      renderCardGrid('cassationCasesGrid', CASSATION_CASES, 'cc', (c, id) => `
+        <button type="button" onclick="openDetailModal('${id}')" class="point-card rounded-3xl p-6 text-start flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <span class="inline-block px-3 py-1 rounded-full bg-gold/15 text-xs font-bold text-gold-dark dark:text-gold-light">${t(c.badge)}</span>
+            <h4 class="font-editorial text-xl sm:text-2xl font-bold">${t(c.title)}</h4>
+            <p class="text-xs text-[var(--text-muted)]">${t(c.meta)}</p>
+            <p class="text-sm leading-relaxed pt-1">${t(c.summary)}</p>
+          </div>
+          <span class="text-xs font-bold text-gold-dark dark:text-gold inline-flex items-center gap-1">${cta} <i data-lucide="chevron-left" class="w-3.5 h-3.5 rtl:rotate-0 ltr:rotate-180"></i></span>
+        </button>
+      `);
+
+      renderCardGrid('materialityGrid', MATERIALITY_POINTS, 'mp', (m, id) => `
+        <button type="button" onclick="openDetailModal('${id}')" class="point-card rounded-2xl p-5 text-start flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <span class="font-latin text-xs font-bold text-gold-dark dark:text-gold">${m.num}</span>
+            <p class="text-sm font-bold leading-relaxed">${t(m.title)}</p>
+          </div>
+          <span class="text-xs font-bold text-gold-dark dark:text-gold inline-flex items-center gap-1">${cta} <i data-lucide="chevron-left" class="w-3.5 h-3.5 rtl:rotate-0 ltr:rotate-180"></i></span>
+        </button>
+      `);
+
+      renderCardGrid('summarizationTypesGrid', SUMMARIZATION_TYPES, 'st', (s, id) => `
+        <button type="button" onclick="openDetailModal('${id}')" class="point-card rounded-3xl p-6 text-start flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <span class="font-latin text-xs font-bold text-gold-dark dark:text-gold">${s.num}</span>
+            <h4 class="font-editorial text-xl sm:text-2xl font-bold">${t(s.title)}</h4>
+            <p class="text-sm text-[var(--text-muted)] leading-relaxed">${t(s.desc)}</p>
+          </div>
+          <span class="text-xs font-bold text-gold-dark dark:text-gold inline-flex items-center gap-1">${cta} <i data-lucide="chevron-left" class="w-3.5 h-3.5 rtl:rotate-0 ltr:rotate-180"></i></span>
+        </button>
+      `);
+
+      renderCardGrid('summarizationExamplesGrid', SUMMARIZATION_EXAMPLES, 'se', (ex, id) => `
+        <button type="button" onclick="openDetailModal('${id}')" class="point-card rounded-2xl p-5 text-start border-2 ${ex.color} flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-sm">${t(ex.label)}</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-gold/15 font-bold">${t(ex.badge)}</span>
+            </div>
+            <p class="text-sm leading-relaxed font-medium">${t(ex.text)}</p>
+          </div>
+          <span class="text-xs font-bold text-gold-dark dark:text-gold inline-flex items-center gap-1">${cta} <i data-lucide="chevron-left" class="w-3.5 h-3.5 rtl:rotate-0 ltr:rotate-180"></i></span>
+        </button>
+      `);
+
+      renderCardGrid('errorLabGrid', ERROR_LAB_ITEMS, 'el', (er, id) => `
+        <button type="button" onclick="openDetailModal('${id}')" class="point-card rounded-2xl p-5 text-start flex flex-col justify-between gap-3">
+          <div class="space-y-2.5">
+            <div class="flex items-center gap-2 text-gold-dark dark:text-gold font-bold text-sm">
+              <i data-lucide="${er.icon}" class="w-4 h-4"></i>
+              <span>${t(er.type)}</span>
+            </div>
+            <div class="text-xs p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25">
+              <span class="font-bold text-emerald-700 dark:text-emerald-300">${currentLang === 'ar' ? 'الأصل:' : 'Original:'}</span> ${t(er.orig)}
+            </div>
+            <div class="text-xs p-2.5 rounded-xl bg-red-500/10 border border-red-500/25">
+              <span class="font-bold text-red-700 dark:text-red-300">${currentLang === 'ar' ? 'التحريف:' : 'Distorted:'}</span> ${t(er.dist)}
+            </div>
+          </div>
+          <span class="text-xs font-bold text-gold-dark dark:text-gold inline-flex items-center gap-1">${cta} <i data-lucide="chevron-left" class="w-3.5 h-3.5 rtl:rotate-0 ltr:rotate-180"></i></span>
+        </button>
+      `);
+
+      renderCardGrid('evaluationCardsGrid', EVALUATION_CARDS, 'ev', (ev, id) => `
+        <button type="button" onclick="openDetailModal('${id}')" class="point-card rounded-2xl p-5 text-start flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <span class="font-latin text-xs font-bold text-gold-dark dark:text-gold">${ev.badge}</span>
+            <h4 class="font-bold text-sm sm:text-base">${t(ev.title)}</h4>
+            <p class="text-xs text-[var(--text-muted)] leading-relaxed">${t(ev.desc)}</p>
+          </div>
+          <span class="text-xs font-bold text-gold-dark dark:text-gold inline-flex items-center gap-1">${cta} <i data-lucide="chevron-left" class="w-3.5 h-3.5 rtl:rotate-0 ltr:rotate-180"></i></span>
+        </button>
+      `);
+
+      renderCardGrid('attributionGrid', ATTRIBUTION_CARDS, 'ac', (a, id) => `
+        <button type="button" onclick="openDetailModal('${id}')" class="point-card rounded-2xl p-5 text-start flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <h4 class="font-editorial text-xl font-bold">${t(a.title)}</h4>
+            <p class="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">${t(a.desc)}</p>
+          </div>
+          <span class="text-xs font-bold text-gold-dark dark:text-gold inline-flex items-center gap-1">${cta} <i data-lucide="chevron-left" class="w-3.5 h-3.5 rtl:rotate-0 ltr:rotate-180"></i></span>
+        </button>
+      `);
+
+      renderCardGrid('evidentiaryGrid', EVIDENTIARY_CARDS, 'ec', (e, id) => `
+        <button type="button" onclick="openDetailModal('${id}')" class="point-card rounded-2xl p-5 text-start flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <span class="font-latin text-xs font-bold text-gold-dark dark:text-gold">${e.num}</span>
+            <h4 class="font-editorial text-xl font-bold">${t(e.title)}</h4>
+            <p class="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">${t(e.desc)}</p>
+          </div>
+          <span class="text-xs font-bold text-gold-dark dark:text-gold inline-flex items-center gap-1">${cta} <i data-lucide="chevron-left" class="w-3.5 h-3.5 rtl:rotate-0 ltr:rotate-180"></i></span>
+        </button>
+      `);
+
+      renderCardGrid('privacyGrid', PRIVACY_CARDS, 'pc', (p, id) => `
+        <button type="button" onclick="openDetailModal('${id}')" class="point-card rounded-2xl p-5 text-start flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <h4 class="font-editorial text-xl font-bold">${t(p.title)}</h4>
+            <p class="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">${t(p.desc)}</p>
+          </div>
+          <span class="text-xs font-bold text-gold-dark dark:text-gold inline-flex items-center gap-1">${cta} <i data-lucide="chevron-left" class="w-3.5 h-3.5 rtl:rotate-0 ltr:rotate-180"></i></span>
+        </button>
+      `);
+
+      renderCardGrid('contestationStepsGrid', CONTESTATION_STEPS, 'cs', (s, id) => `
+        <button type="button" onclick="openDetailModal('${id}')" class="point-card rounded-2xl p-5 text-start flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <span class="font-latin text-xs font-bold text-gold-dark dark:text-gold">${s.num}</span>
+            <h4 class="font-editorial text-xl font-bold">${t(s.title)}</h4>
+            <p class="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">${t(s.desc)}</p>
+          </div>
+          <span class="text-xs font-bold text-gold-dark dark:text-gold inline-flex items-center gap-1">${cta} <i data-lucide="chevron-left" class="w-3.5 h-3.5 rtl:rotate-0 ltr:rotate-180"></i></span>
+        </button>
+      `);
+
+      renderCardGrid('contestationGroundsGrid', CONTESTATION_GROUNDS, 'cg', (g, id) => `
+        <button type="button" onclick="openDetailModal('${id}')" class="point-card rounded-2xl p-5 text-start flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <h4 class="font-bold text-sm sm:text-base">${t(g.title)}</h4>
+            <p class="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">${t(g.desc)}</p>
+          </div>
+          <span class="text-xs font-bold text-gold-dark dark:text-gold inline-flex items-center gap-1">${cta} <i data-lucide="chevron-left" class="w-3.5 h-3.5 rtl:rotate-0 ltr:rotate-180"></i></span>
+        </button>
+      `);
+
+      renderCardGrid('governanceGrid', GOVERNANCE_PRINCIPLES, 'gp', (g, id) => `
+        <button type="button" onclick="openDetailModal('${id}')" class="point-card rounded-2xl p-5 text-start flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <h4 class="font-editorial text-xl font-bold">${t(g.title)}</h4>
+            <p class="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">${t(g.desc)}</p>
+          </div>
+          <span class="text-xs font-bold text-gold-dark dark:text-gold inline-flex items-center gap-1">${cta} <i data-lucide="chevron-left" class="w-3.5 h-3.5 rtl:rotate-0 ltr:rotate-180"></i></span>
+        </button>
+      `);
+
+      renderCardGrid('designGuaranteesGrid', DESIGN_GUARANTEES, 'dg', (d, id) => `
+        <button type="button" onclick="openDetailModal('${id}')" class="point-card rounded-2xl p-5 text-start flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <span class="font-latin text-xs font-bold text-gold-dark dark:text-gold">${d.num}</span>
+            <h4 class="font-bold text-sm leading-relaxed">${t(d.title)}</h4>
+          </div>
+          <span class="text-xs font-bold text-gold-dark dark:text-gold inline-flex items-center gap-1">${cta} <i data-lucide="chevron-left" class="w-3.5 h-3.5 rtl:rotate-0 ltr:rotate-180"></i></span>
+        </button>
+      `);
+
+      renderCardGrid('discussionGrid', DISCUSSION_CARDS, 'dc', (d, id) => `
+        <button type="button" onclick="openDetailModal('${id}')" class="point-card rounded-3xl p-6 text-start flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <span class="inline-block px-3 py-1 rounded-full bg-gold/15 text-xs font-bold text-gold-dark dark:text-gold-light">${t(d.badge)}</span>
+            <h4 class="font-editorial text-xl sm:text-2xl font-bold">${t(d.title)}</h4>
+            <p class="text-sm text-[var(--text-muted)] leading-relaxed">${t(d.desc)}</p>
+          </div>
+          <span class="text-xs font-bold text-gold-dark dark:text-gold inline-flex items-center gap-1">${cta} <i data-lucide="chevron-left" class="w-3.5 h-3.5 rtl:rotate-0 ltr:rotate-180"></i></span>
+        </button>
+      `);
+
+      renderCardGrid('conclusionGrid', CONCLUSION_ITEMS, 'cn', (c, id) => `
+        <button type="button" onclick="openDetailModal('${id}')" class="point-card rounded-2xl p-5 text-start flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <span class="font-latin text-xs font-bold text-gold-dark dark:text-gold">${c.num}</span>
+            <p class="text-sm font-bold leading-relaxed">${t(c.title)}</p>
+          </div>
+          <span class="text-xs font-bold text-gold-dark dark:text-gold inline-flex items-center gap-1">${cta} <i data-lucide="chevron-left" class="w-3.5 h-3.5 rtl:rotate-0 ltr:rotate-180"></i></span>
+        </button>
+      `);
+
+      filterRefs(currentRefFilter);
+    }
+
+    function filterRefs(cat) {
+      currentRefFilter = cat;
+      document.querySelectorAll('.ref-filter-btn').forEach(btn => {
+        const active = btn.dataset.cat === cat;
+        btn.classList.toggle('bg-gold/25', active);
+        btn.classList.toggle('border-gold', active);
+      });
+      const list = document.getElementById('referencesList');
+      const filtered = cat === 'all' ? REFERENCES_DATA : REFERENCES_DATA.filter(r => r.cat === cat);
+      list.innerHTML = filtered.map(r => `
+        <a href="${r.url}" target="_blank" rel="noopener" class="p-3.5 rounded-2xl surface-alt border border-gold/25 hover:border-gold flex items-start gap-3 transition text-xs sm:text-sm">
+          <span class="font-latin font-bold text-gold-dark dark:text-gold shrink-0">${r.num}</span>
+          <span class="leading-relaxed flex-1">${t(r.text)}</span>
+          <i data-lucide="external-link" class="w-4 h-4 text-gold-dark dark:text-gold shrink-0 mt-0.5"></i>
+        </a>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function answerQuiz(opt) {
+      lastQuizOption = opt;
+      const fb = document.getElementById('quizFeedback');
+      fb.classList.remove('hidden');
+      document.querySelectorAll('.quiz-btn').forEach(b => b.classList.remove('border-emerald-500', 'bg-emerald-500/10', 'border-red-500', 'bg-red-500/10'));
+      const clicked = document.querySelector(`.quiz-btn[data-quiz="${opt}"]`);
+      if (opt === 'B') {
+        clicked.classList.add('border-emerald-500', 'bg-emerald-500/10');
+        fb.innerHTML = currentLang === 'ar'
+          ? '<strong class="text-emerald-700 dark:text-emerald-300">إجابة صحيحة:</strong> بطلان المحرر المثبت للتصرف لا يستلزم بذاته بطلان التصرف، بل يجب بحث المسودة المستقلة وتحقيقها (الطعن 1995 لسنة 64 ق).'
+          : '<strong class="text-emerald-700 dark:text-emerald-300">Correct:</strong> Invalidating one deed does not automatically void the transaction itself; the separate handwritten draft must be examined independently.';
+      } else {
+        clicked.classList.add('border-red-500', 'bg-red-500/10');
+        fb.innerHTML = currentLang === 'ar'
+          ? '<strong class="text-red-700 dark:text-red-300">تأمل قضاء النقض:</strong> الصواب هو (ب)؛ لأن الخلط بين المستندين وحجب بحث المسودة المستقلة يُعيب الحكم بمخالفة الثابت بالأوراق.'
+          : '<strong class="text-red-700 dark:text-red-300">Review Cassation Principle:</strong> Option B is correct; conflating the two documents violates the written record.';
+      }
+    }
+
+    function openSearchModal() {
+      const modal = document.getElementById('searchModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('searchInput').focus();
+      runSearch('');
+    }
+    function closeSearchModal() {
+      const modal = document.getElementById('searchModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+    function runSearch(q) {
+      const term = q.trim().toLowerCase();
+      const all = { ...DETAIL_DATA, ...DYNAMIC_MODAL_STORE };
+      const results = Object.entries(all).filter(([_, v]) => {
+        const hay = `${t(v.title)} ${(v.paragraphs[currentLang] || v.paragraphs.ar || []).join(' ')}`.toLowerCase();
+        return !term || hay.includes(term);
+      }).slice(0, 12);
+      const box = document.getElementById('searchResults');
+      box.innerHTML = results.length ? results.map(([id, v]) => `
+        <button type="button" onclick="closeSearchModal(); openDetailModal('${id}')" class="w-full text-start p-3 rounded-xl hover:bg-gold/10 border border-transparent hover:border-gold/30 transition">
+          <div class="text-[11px] font-bold text-gold-dark dark:text-gold">${t(v.kicker)}</div>
+          <div class="font-bold text-sm">${t(v.title)}</div>
+        </button>
+      `).join('') : `<div class="p-4 text-center text-sm text-[var(--text-muted)]">${I18N[currentLang].noSearchResults}</div>`;
+    }
+
+    document.getElementById('searchTrigger').addEventListener('click', openSearchModal);
+    document.getElementById('searchInput').addEventListener('input', e => runSearch(e.target.value));
+    document.getElementById('detailModal').addEventListener('click', e => { if (e.target.id === 'detailModal') closeDetailModal(); });
+    document.getElementById('searchModal').addEventListener('click', e => { if (e.target.id === 'searchModal') closeSearchModal(); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { closeDetailModal(); closeSearchModal(); }
+    });
+
+
+    // Touch Swipe Navigation (Left/Right) to flip pages smoothly
+    (function() {
+      let startX = 0, startY = 0;
+      const mainEl = document.querySelector('main');
+      if (!mainEl) return;
+      mainEl.addEventListener('touchstart', e => {
+        if (e.touches.length !== 1) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      }, { passive: true });
+      mainEl.addEventListener('touchend', e => {
+        if (e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          if (currentLang === 'ar') {
+            if (dx > 0) stepPage(1); else stepPage(-1);
+          } else {
+            if (dx < 0) stepPage(1); else stepPage(-1);
+          }
+        }
+      }, { passive: true });
+    })();
+
+
+    // Compact Floating Icon -> Expandable Full Header Bar
+    function openHeaderBar() {
+      const hdr = document.getElementById('mainHeader');
+      const fc = document.getElementById('floatingControls');
+      const fab = document.getElementById('headerToggleFab');
+      if (hdr) hdr.classList.remove('hidden');
+      if (fc) fc.classList.add('hidden');
+      if (fab) fab.setAttribute('aria-expanded', 'true');
+    }
+
+    function closeHeaderBar() {
+      const hdr = document.getElementById('mainHeader');
+      const fc = document.getElementById('floatingControls');
+      const fab = document.getElementById('headerToggleFab');
+      if (hdr) hdr.classList.add('hidden');
+      if (fc) fc.classList.remove('hidden');
+      if (fab) fab.setAttribute('aria-expanded', 'false');
+    }
+
+    document.addEventListener('click', (e) => {
+      const hdr = document.getElementById('mainHeader');
+      const fc = document.getElementById('floatingControls');
+      if (!hdr || hdr.classList.contains('hidden')) return;
+      if (hdr.contains(e.target) || (fc && fc.contains(e.target))) return;
+      closeHeaderBar();
+    });
+
+    // Smart Image Path Resolver: works in assets/images/, images/, or flat same-folder layout
+    (function() {
+      function tryNextSrc(img) {
+        const orig = img.dataset.origSrc || img.getAttribute('src') || '';
+        img.dataset.origSrc = orig;
+        const filename = orig.split('/').pop();
+        if (!filename) return;
+        const candidates = [
+          `assets/images/${filename}`,
+          `./${filename}`,
+          `images/${filename}`
+        ];
+        const step = parseInt(img.dataset.fallbackStep || '0', 10);
+        for (let i = step; i < candidates.length; i++) {
+          if (candidates[i] !== img.getAttribute('src')) {
+            img.dataset.fallbackStep = String(i + 1);
+            img.src = candidates[i];
+            return;
+          }
+        }
+      }
+      document.querySelectorAll('img').forEach(img => {
+        const src = img.getAttribute('src') || '';
+        if (!src || src.startsWith('data:') || src.startsWith('http')) return;
+        img.addEventListener('error', () => tryNextSrc(img));
+        if (img.complete && img.naturalWidth === 0) {
+          tryNextSrc(img);
+        }
+      });
+    })();
+
+    if (localStorage.getItem('aya_theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+    applyTranslations();
+    renderAllDynamicSections();
+    (function initHistoryNavigation() {
+      const rawHash = (window.location.hash || '').replace(/^#/, '');
+      const startPage = PAGES.includes(rawHash) ? rawHash : 'profile';
+      goToPage(startPage, false);
+      replaceNavState({ pageId: startPage }, '#' + startPage);
+
+      window.addEventListener('popstate', (e) => {
+        if (currentModalId !== null) {
+          closeDetailModal(true);
+          if (e.state && e.state.pageId && e.state.pageId !== currentPage) {
+            goToPage(e.state.pageId, false);
+          }
+          return;
+        }
+        const hashTarget = (window.location.hash || '').replace(/^#/, '');
+        const targetPage = (e.state && PAGES.includes(e.state.pageId))
+          ? e.state.pageId
+          : (PAGES.includes(hashTarget) ? hashTarget : 'profile');
+        goToPage(targetPage, false);
+      });
+    })();
+    lucide.createIcons();
+  </script>
+</body>
+</html>
